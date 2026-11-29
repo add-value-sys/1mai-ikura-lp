@@ -8,6 +8,13 @@ ENDPOINT = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
 APP_ID = os.environ.get("YAHOO_APP_ID", "")
 
 
+def _error_message(resp) -> str:
+    try:
+        return resp.json()["Error"]["Message"]
+    except (ValueError, KeyError, TypeError):
+        return resp.text[:200]
+
+
 def search(query: str, hits: int = 100) -> list[dict]:
     """
     商品を検索して価格・枚数・URLのリストを返す。
@@ -28,7 +35,9 @@ def search(query: str, hits: int = 100) -> list[dict]:
             "sort": "-price",
         }
         resp = requests.get(ENDPOINT, params=params, timeout=15)
-        resp.raise_for_status()
+        if resp.status_code != 200:
+            # URL には appid が入るので出さず、Yahoo! が返した理由だけを出す
+            raise RuntimeError(f"HTTP {resp.status_code}: {_error_message(resp)}")
         data = resp.json()
 
         batch = data.get("hits", [])

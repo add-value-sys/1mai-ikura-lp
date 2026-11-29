@@ -6,6 +6,7 @@
 """
 import logging
 import os
+import sys
 from datetime import date
 
 from dotenv import load_dotenv
@@ -28,6 +29,7 @@ def run():
     log.info("クロール開始: %s", today)
 
     notify_candidates = []
+    failed = 0
 
     for item in ITEMS:
         log.info("[%s] 検索中...", item["label"])
@@ -35,6 +37,7 @@ def run():
             rows = yahoo_client.search(item["query_yahoo"])
         except Exception as e:
             log.error("[%s] Yahoo! API エラー: %s", item["label"], e)
+            failed += 1
             continue
 
         # 枚数の範囲フィルタ（異サイズ除外）
@@ -77,8 +80,13 @@ def run():
     else:
         log.info("通知候補なし（全品目、閾値以下の安値なし）")
 
-    log.info("クロール完了")
+    log.info("クロール完了（取得できなかった品目: %d / %d）", failed, len(ITEMS))
+    return failed
 
 
 if __name__ == "__main__":
-    run()
+    failed = run()
+    # 全品目で取得できなかったら失敗として終わる（GitHub Actions で赤くなり、メールで気づける）
+    if failed == len(ITEMS):
+        log.error("全品目で価格を取得できませんでした。YAHOO_APP_ID と API の状態を確認してください")
+        sys.exit(1)
