@@ -17,7 +17,7 @@ af = f(B, 46)
 bx = d.textbbox((x0, 270), ans, font=af)
 d.rectangle([bx[0]-4, bx[1]+(bx[3]-bx[1])*0.55, bx[2]+4, bx[3]+6], fill=tag)
 d.text((x0, 270), ans, font=af, fill=ink)
-d.text((x0, 350), "楽天・Yahoo!ショッピングを毎日チェック。安い日にLINEでお知らせ（無料）", font=f(R, 24), fill=muted)
+d.text((x0, 350), "Yahoo!ショッピングを毎日チェック。安い日にLINEでお知らせ（無料）", font=f(R, 24), fill=muted)
 
 # 右：値札
 cx, cy = 1350, 230

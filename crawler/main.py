@@ -1,6 +1,6 @@
 """
 毎日1回実行するバッチ。
-  1. 全対象商品を Yahoo! Shopping API で検索
+  1. 全対象商品を Yahoo!ショッピングと楽天市場（RAKUTEN_APP_ID があるとき）で検索
   2. 1枚あたりの値段を計算してDBに保存
   3. その日の最安値が「いつもの最安値」（過去30日の毎日の最安値の中央値）より
      NOTIFY_THRESHOLD 以上安ければ、通知候補としてログに出力（通知は後で実装）
@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import db
+import rakuten_client
 import yahoo_client
 from items import ITEMS
 from parser import matches_item
@@ -44,12 +45,26 @@ def run():
     notify_candidates = []
     failed = 0
 
+    sources = [("Yahoo!", yahoo_client.search, "query_yahoo")]
+    if rakuten_client.enabled():
+        sources.append(("楽天", rakuten_client.search, "query_rakuten"))
+    else:
+        log.info("RAKUTEN_APP_ID がないため、楽天市場は取得しません")
+
     for item in ITEMS:
         log.info("[%s] 検索中...", item["label"])
-        try:
-            rows = yahoo_client.search(item["query_yahoo"])
-        except Exception as e:
-            log.error("[%s] Yahoo! API エラー: %s", item["label"], e)
+        rows = []
+        errors = 0
+        for source_name, search, query_key in sources:
+            try:
+                found = search(item[query_key])
+                rows += found
+                log.info("[%s] %s: %d件", item["label"], source_name, len(found))
+            except Exception as e:
+                log.error("[%s] %s API エラー: %s", item["label"], source_name, e)
+                errors += 1
+        # どの取得先からも取れなかった品目だけを「失敗」と数える
+        if errors == len(sources):
             failed += 1
             continue
 
@@ -66,10 +81,11 @@ def run():
         best = min(rows, key=lambda r: r["per_unit"])
         usual, days = db.get_usual_best(item["id"], today)
         log.info(
-            "[%s] 最安値 %.1f円/枚（%s）| いつもの最安値 %s",
+            "[%s] 最安値 %.1f円/枚（%s・%s）| いつもの最安値 %s",
             item["label"],
             best["per_unit"],
             best["seller"],
+            "楽天" if best["source"] == "rakuten" else "Yahoo!",
             f"{usual:.1f}円（過去{days}日）" if usual else "データなし",
         )
         if days < MIN_HISTORY_DAYS:
@@ -106,5 +122,5 @@ if __name__ == "__main__":
     failed = run()
     # 全品目で取得できなかったら失敗として終わる（GitHub Actions で赤くなり、メールで気づける）
     if failed == len(ITEMS):
-        log.error("全品目で価格を取得できませんでした。YAHOO_APP_ID と API の状態を確認してください")
+        log.error("全品目で価格を取得できませんでした。YAHOO_APP_ID・RAKUTEN_APP_ID と API の状態を確認してください")
         sys.exit(1)

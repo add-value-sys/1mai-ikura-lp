@@ -36,6 +36,9 @@ jobs:
       - name: 価格を取得してDBに保存
         env:
           YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}          # なければ楽天は取得しない
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           PYTHONUTF8: '1'
         run: python main.py
