@@ -43,7 +43,15 @@ def check(label, got, expected):
 
 calls = []
 rakuten_client.APP_ID = "test-app"
-rakuten_client.requests.get = lambda url, params, timeout: (calls.append(params), FakeResp(200, PAGE))[1]
+rakuten_client.ACCESS_KEY = "pk_test"
+
+
+def fake_get(url, params, headers, timeout):
+    calls.append((url, params, headers))
+    return FakeResp(200, PAGE)
+
+
+rakuten_client.requests.get = fake_get
 
 rows = rakuten_client.search("パンパース パンツ L")
 check("取れた件数（ふるさと納税と枚数なしは除く）", len(rows), 1)
@@ -52,20 +60,28 @@ check("枚数", r["count"], 176)
 check("1枚あたり", r["per_unit"], 37.5)
 check("リンクはアフィリエイトURLを優先", r["url"], "https://hb.afl.rakuten.co.jp/a")
 check("取得先", r["source"], "rakuten")
-check("送料込みだけに絞っている", calls[0]["postageFlag"], 1)
-check("1ページ30件", calls[0]["hits"], 30)
+check("新しいドメインを使う", calls[0][0].startswith("https://openapi.rakuten.co.jp/"), True)
+check("送料込みだけに絞っている", calls[0][1]["postageFlag"], 1)
+check("1ページ30件", calls[0][1]["hits"], 30)
+check("アクセスキーはヘッダーで送る（URLに入れない）", ("accessKey" in calls[0][1], calls[0][2]["accessKey"]), (False, "pk_test"))
+check("Referer を送る", calls[0][2]["Referer"].startswith("https://"), True)
 check("pageCount=1 なら1回だけ呼ぶ", len(calls), 1)
 
-rakuten_client.requests.get = lambda url, params, timeout: FakeResp(
-    400, {"error": "wrong_parameter", "error_description": "specify valid applicationId"})
-try:
-    rakuten_client.search("x")
-    check("エラー時に例外", "例外なし", "RuntimeError")
-except RuntimeError as e:
-    check("エラーの理由を出す（アプリIDは出さない）", str(e), "HTTP 400: wrong_parameter: specify valid applicationId")
+for label, status, body, expected in [
+    ("新方式のエラー形式", 403, {"errors": {"errorCode": 403, "errorMessage": "Invalid Access Key"}},
+     "HTTP 403: 403: Invalid Access Key"),
+    ("ドキュメントのエラー形式", 400, {"error": "wrong_parameter", "error_description": "specify valid applicationId"},
+     "HTTP 400: wrong_parameter: specify valid applicationId"),
+]:
+    rakuten_client.requests.get = lambda url, params, headers, timeout, s=status, b=body: FakeResp(s, b)
+    try:
+        rakuten_client.search("x")
+        check(label, "例外なし", "RuntimeError")
+    except RuntimeError as e:
+        check(f"{label}の理由を出す（キーは出さない）", str(e), expected)
 
-rakuten_client.APP_ID = ""
-check("アプリIDなしなら無効", rakuten_client.enabled(), False)
+rakuten_client.ACCESS_KEY = ""
+check("アクセスキーなしなら無効", rakuten_client.enabled(), False)
 
 print(f"\nNG: {ng}件")
 sys.exit(1 if ng else 0)
