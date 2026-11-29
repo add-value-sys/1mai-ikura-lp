@@ -74,6 +74,24 @@ def get_today_best(today: str, item_id: str) -> dict | None:
     return dict(row) if row else None
 
 
-def get_30day_median(item_id: str) -> float | None:
-    """過去30日の1枚あたり中央値。"""
-    return get_percentile(item_id, 50, days=30)
+def get_usual_best(item_id: str, today: str, days: int = 30) -> tuple[float | None, int]:
+    """「いつもの最安値」を返す: 今日より前の days 日間について、毎日の最安値（1枚あたり）の中央値。
+
+    戻り値は (中央値, データのある日数)。データが1日もなければ (None, 0)。
+    以前は「過去30日の全出品の中央値」と比べていたため、その日の最安値は毎日2〜3割安く見え、
+    全品目が毎日「安い日」になっていた。
+    """
+    since = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    with conn() as c:
+        rows = c.execute(
+            """SELECT MIN(per_unit) AS best FROM prices
+               WHERE item_id=? AND date>=? AND date<?
+               GROUP BY date ORDER BY best""",
+            (item_id, since, today),
+        ).fetchall()
+    if not rows:
+        return None, 0
+    bests = [r["best"] for r in rows]
+    mid = len(bests) // 2
+    median = bests[mid] if len(bests) % 2 else (bests[mid - 1] + bests[mid]) / 2
+    return median, len(bests)

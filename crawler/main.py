@@ -2,7 +2,8 @@
 毎日1回実行するバッチ。
   1. 全対象商品を Yahoo! Shopping API で検索
   2. 1枚あたりの値段を計算してDBに保存
-  3. 過去30日の中央値より安ければ通知候補としてログに出力（通知は後で実装）
+  3. その日の最安値が「いつもの最安値」（過去30日の毎日の最安値の中央値）より
+     NOTIFY_THRESHOLD 以上安ければ、通知候補としてログに出力（通知は後で実装）
 """
 import logging
 import os
@@ -20,8 +21,19 @@ from parser import matches_item
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-# 中央値より何%安ければ通知するか
+# 「いつもの最安値」より何%安ければ通知するか
 NOTIFY_THRESHOLD = float(os.environ.get("NOTIFY_THRESHOLD", "0.90"))  # デフォルト10%安
+# 「いつも」を決めるのに必要な日数。これより少ないうちは判断しない
+MIN_HISTORY_DAYS = int(os.environ.get("MIN_HISTORY_DAYS", "7"))
+
+
+def judge(best_per_unit: float, usual: float | None, days: int) -> float | None:
+    """安い日なら「いつもより何%安いか」を返す。安い日でない・判断できないなら None。"""
+    if usual is None or days < MIN_HISTORY_DAYS:
+        return None
+    if best_per_unit <= usual * NOTIFY_THRESHOLD:
+        return round((1 - best_per_unit / usual) * 100, 1)
+    return None
 
 
 def run():
@@ -52,35 +64,39 @@ def run():
         db.save_prices(today, item["id"], rows)
 
         best = min(rows, key=lambda r: r["per_unit"])
-        median = db.get_30day_median(item["id"])
+        usual, days = db.get_usual_best(item["id"], today)
         log.info(
-            "[%s] 最安値 %.1f円/枚（%s）| 30日中央値 %s",
+            "[%s] 最安値 %.1f円/枚（%s）| いつもの最安値 %s",
             item["label"],
             best["per_unit"],
             best["seller"],
-            f"{median:.1f}円" if median else "データなし",
+            f"{usual:.1f}円（過去{days}日）" if usual else "データなし",
         )
+        if days < MIN_HISTORY_DAYS:
+            log.info("[%s] 過去のデータが%d日分なので、安い日かどうかはまだ判断しません（%d日分から判断）",
+                     item["label"], days, MIN_HISTORY_DAYS)
 
-        if median and best["per_unit"] <= median * NOTIFY_THRESHOLD:
+        discount = judge(best["per_unit"], usual, days)
+        if discount is not None:
             notify_candidates.append({
                 "item": item,
                 "best": best,
-                "median": median,
-                "discount_pct": round((1 - best["per_unit"] / median) * 100, 1),
+                "usual": usual,
+                "discount_pct": discount,
             })
 
     if notify_candidates:
         log.info("=== 通知候補 %d件 ===", len(notify_candidates))
         for c in notify_candidates:
             log.info(
-                "  %s: %.1f円/枚（中央値より%.1f%%安）%s",
+                "  %s: %.1f円/枚（いつもの最安値より%.1f%%安）%s",
                 c["item"]["label"],
                 c["best"]["per_unit"],
                 c["discount_pct"],
                 c["best"]["url"],
             )
     else:
-        log.info("通知候補なし（全品目、閾値以下の安値なし）")
+        log.info("通知候補なし")
 
     log.info("クロール完了（取得できなかった品目: %d / %d）", failed, len(ITEMS))
     return failed
