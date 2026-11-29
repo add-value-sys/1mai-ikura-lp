@@ -15,6 +15,7 @@ load_dotenv()
 import db
 import yahoo_client
 from items import ITEMS
+from parser import matches_item
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
@@ -40,8 +41,9 @@ def run():
             failed += 1
             continue
 
-        # 枚数の範囲フィルタ（異サイズ除外）
-        rows = [r for r in rows if item["count_min"] <= r["count"] <= item["count_max"]]
+        # 品目に合う商品だけ残す（他ブランド・別サイズ・テープとパンツの混入を除き、枚数の範囲で異常値も除く）
+        rows = [r for r in rows
+                if matches_item(r["name"], item) and item["count_min"] <= r["count"] <= item["count_max"]]
 
         if not rows:
             log.warning("[%s] 該当商品なし", item["label"])

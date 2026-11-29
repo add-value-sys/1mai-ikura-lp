@@ -1,10 +1,13 @@
 # 追跡する商品のマスタ定義
-# count_min/count_max: 商品名から抽出した枚数がこの範囲外なら除外（異サイズ混入防止）
+# brand/type/size: 商品名がこれに合わないものは除外（他ブランド・別サイズ・テープとパンツの混入防止）
+# count_min/count_max: 商品名から抽出した枚数がこの範囲外なら除外
 ITEMS = [
     {
         "id": "goon_pants_m",
         "label": "グーン パンツ M",
         "brand": "グーン",
+        "type": "パンツ",
+        "size": "M",
         "query_yahoo": "グーン パンツ M",
         "query_rakuten": "グーン パンツ M",
         "count_min": 40,
@@ -14,6 +17,8 @@ ITEMS = [
         "id": "pampers_pants_big",
         "label": "パンパース パンツ ビッグ",
         "brand": "パンパース",
+        "type": "パンツ",
+        "size": "ビッグ",
         "query_yahoo": "パンパース パンツ ビッグ",
         "query_rakuten": "パンパース パンツ ビッグ",
         "count_min": 30,
@@ -23,6 +28,8 @@ ITEMS = [
         "id": "merries_pants_l",
         "label": "メリーズ パンツ L",
         "brand": "メリーズ",
+        "type": "パンツ",
+        "size": "L",
         "query_yahoo": "メリーズ パンツ L",
         "query_rakuten": "メリーズ パンツ L",
         "count_min": 40,
@@ -32,6 +39,8 @@ ITEMS = [
         "id": "moony_tape_l",
         "label": "ムーニー テープ L",
         "brand": "ムーニー",
+        "type": "テープ",
+        "size": "L",
         "query_yahoo": "ムーニー テープ L",
         "query_rakuten": "ムーニー テープ L",
         "count_min": 40,
@@ -41,6 +50,8 @@ ITEMS = [
         "id": "moony_pants_m",
         "label": "ムーニー パンツ M",
         "brand": "ムーニー",
+        "type": "パンツ",
+        "size": "M",
         "query_yahoo": "ムーニー パンツ M",
         "query_rakuten": "ムーニー パンツ M",
         "count_min": 40,
@@ -50,6 +61,8 @@ ITEMS = [
         "id": "pampers_pants_l",
         "label": "パンパース パンツ L",
         "brand": "パンパース",
+        "type": "パンツ",
+        "size": "L",
         "query_yahoo": "パンパース パンツ L",
         "query_rakuten": "パンパース パンツ L",
         "count_min": 40,
