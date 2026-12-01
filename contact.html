@@ -38,11 +38,10 @@
       <p class="note">LINE ID：@667eogtp。通常、数日以内にお返事します。</p>
     </div>
 
-    <!-- メールの問い合わせ先。CONTACT_EMAIL にアドレスを入れると表示される（空のあいだは隠す） -->
-    <div class="card js-mail" hidden>
+    <div class="card">
       <h2>メールで問い合わせる</h2>
-      <p>メールアドレス：<a class="js-mail-link" href="#"></a></p>
-      <p class="note">件名に「1枚いくら」と入れてください。</p>
+      <p>メールアドレス：<a href="mailto:info@avsys.co.jp?subject=%E3%80%901%E6%9E%9A%E3%81%84%E3%81%8F%E3%82%89%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">info@avsys.co.jp</a></p>
+      <p class="note">件名に「1枚いくら」と入れてください。通常、数日以内にお返事します。</p>
     </div>
 
     <section>
@@ -50,6 +49,7 @@
       <ul>
         <li>サービス名：1枚いくら</li>
         <li>運営：アッドバリューシステム株式会社</li>
+        <li>メール：<a href="mailto:info@avsys.co.jp">info@avsys.co.jp</a></li>
         <li>サイトURL：<a href="./">https://add-value-sys.github.io/1mai-ikura-lp/</a></li>
       </ul>
     </section>
@@ -76,15 +76,5 @@
   </div>
 </footer>
 
-<script>
-  // お問い合わせ用のメールアドレス。決まったらここに入れる
-  const CONTACT_EMAIL = "";
-  if (CONTACT_EMAIL) {
-    const link = document.querySelector(".js-mail-link");
-    link.textContent = CONTACT_EMAIL;
-    link.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("1枚いくら お問い合わせ");
-    document.querySelector(".js-mail").hidden = false;
-  }
-</script>
 </body>
 </html>
