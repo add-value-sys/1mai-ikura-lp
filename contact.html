@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お問い合わせ｜1枚いくら</title>
+<meta name="description" content="「1枚いくら」へのお問い合わせ方法と運営者の情報。">
+<link rel="canonical" href="https://add-value-sys.github.io/1mai-ikura-lp/contact.html">
+
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z8D9JV0B5B');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="mark">÷</span>1枚いくら</a>
+    <span class="pr">本サービスはアフィリエイトプログラムを利用しています（広告）</span>
+  </div>
+</header>
+
+<main>
+  <article class="wrap doc">
+    <div>
+      <h1>お問い合わせ</h1>
+      <p class="meta">サービスへのご質問、ご意見、掲載内容の誤りのご指摘などは、こちらからお送りください。</p>
+    </div>
+
+    <div class="card">
+      <h2>LINEで問い合わせる</h2>
+      <p>「1枚いくら」のLINE公式アカウントを友だち追加して、トークでメッセージをお送りください。</p>
+      <a class="btn" href="https://line.me/R/ti/p/@667eogtp" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="note">LINE ID：@667eogtp。通常、数日以内にお返事します。</p>
+    </div>
+
+    <!-- メールの問い合わせ先。CONTACT_EMAIL にアドレスを入れると表示される（空のあいだは隠す） -->
+    <div class="card js-mail" hidden>
+      <h2>メールで問い合わせる</h2>
+      <p>メールアドレス：<a class="js-mail-link" href="#"></a></p>
+      <p class="note">件名に「1枚いくら」と入れてください。</p>
+    </div>
+
+    <section>
+      <h2>運営者</h2>
+      <ul>
+        <li>サービス名：1枚いくら</li>
+        <li>運営：アッドバリューシステム株式会社</li>
+        <li>サイトURL：<a href="./">https://add-value-sys.github.io/1mai-ikura-lp/</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>お問い合わせの前に</h2>
+      <ul>
+        <li>商品の値段、在庫、配送、返品については、各お店に直接お問い合わせください。当社ではお答えできません。</li>
+        <li>お送りいただいた内容は、<a href="privacy.html">プライバシーポリシー</a>に従って取り扱います。</li>
+        <li>LINEのお知らせを止めたいときは、LINE公式アカウントをブロックまたは削除してください。</li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="サイト内のリンク">
+      <a href="./">トップページ</a>
+      <a href="privacy.html">プライバシーポリシー・免責事項</a>
+      <a href="contact.html" aria-current="page">お問い合わせ</a>
+    </nav>
+    <p>運営：アッドバリューシステム株式会社</p>
+  </div>
+</footer>
+
+<script>
+  // お問い合わせ用のメールアドレス。決まったらここに入れる
+  const CONTACT_EMAIL = "";
+  if (CONTACT_EMAIL) {
+    const link = document.querySelector(".js-mail-link");
+    link.textContent = CONTACT_EMAIL;
+    link.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("1枚いくら お問い合わせ");
+    document.querySelector(".js-mail").hidden = false;
+  }
+</script>
+</body>
+</html>

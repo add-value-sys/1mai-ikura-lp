@@ -184,6 +184,7 @@ details p { margin-top: 10px; color: var(--muted); }
 
 footer { padding-block: 32px 48px; font-size: .82rem; color: var(--muted); }
 footer .wrap { display: grid; gap: 8px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
 @media (max-width: 820px) {
   .hero .wrap, .notify { grid-template-columns: 1fr; }
@@ -360,6 +361,10 @@ footer .wrap { display: grid; gap: 8px; }
     <p>運営：アッドバリューシステム株式会社</p>
     <p>本サービスは楽天アフィリエイト・バリューコマース等のアフィリエイトプログラムを利用しています。掲載の値段は調べた時点のもので、実際の値段は各お店のページでご確認ください。</p>
     <p><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></p>
+    <nav class="footer-links" aria-label="サイト内のリンク">
+      <a href="privacy.html">プライバシーポリシー・免責事項</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
   </div>
 </footer>
 

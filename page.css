@@ -1,0 +1,54 @@
+/* プライバシーポリシー・お問い合わせなど、読み物ページ用（色とフォントはトップページと同じ） */
+:root {
+  --paper: #fbfaf6; --surface: #ffffff; --ink: #1d2433; --muted: #5d6576; --rule: #e3e1d8;
+  --tag: #ffd84d; --tag-ink: #3a2e00; --good: #1f8a5b;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #14181f; --surface: #1c222c; --ink: #eef0f4; --muted: #a7afbd; --rule: #2f3744; --good: #4cc38a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.85; }
+.wrap {
+  max-width: 760px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tag); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--font-display); line-height: 1.4; margin: 0; text-wrap: balance; }
+p, ul, ol { margin: 0; }
+
+.top { padding-block: 20px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo .mark {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px 8px 8px 2px;
+  background: var(--tag); color: var(--tag-ink); font-family: var(--font-num); font-size: .95rem; transform: rotate(-6deg);
+}
+.top .pr { font-size: .78rem; color: var(--muted); }
+
+main { padding-block: 24px 56px; }
+.doc { display: grid; gap: 36px; overflow-wrap: anywhere; }
+.doc h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.doc .meta { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.doc section { display: grid; gap: 12px; }
+.doc h2 { font-size: 1.15rem; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.doc ul, .doc ol { padding-left: 1.4em; display: grid; gap: 6px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; display: grid; gap: 10px; }
+.card h2 { border: 0; padding: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start;
+  min-height: 48px; padding: 10px 22px; border-radius: 999px; background: #06c755; color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.note { color: var(--muted); font-size: .88rem; }
+
+footer { padding-block: 32px 48px; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--rule); }
+footer .wrap { display: grid; gap: 8px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
