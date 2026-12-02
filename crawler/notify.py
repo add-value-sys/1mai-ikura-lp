@@ -1,34 +1,140 @@
-"""LINE Messaging API でブロードキャスト通知を送る。"""
+"""LINE Messaging API で、安くなった品目を友だち全員に1日1通でお知らせする。
+
+NOTIFY_MODE で送るかどうかを切り替える。
+  dry  : 送らずに、送るはずだった文と人数・残り通数をログに出す（初期値）
+  send : 本当に送る
+  off  : 何もしない
+
+LINE は「1回の配信 × 友だちの人数」で通数を数えるので、送る前に今月の残り通数を確かめ、
+足りないときは送らない（NOTIFY_QUOTA_RESERVE 通はほかの用途のために残す）。
+"""
+import logging
 import os
+from datetime import date, timedelta
+
 import requests
 
-LINE_API = "https://api.line.me/v2/bot/message"
-TOKEN = os.environ.get("LINE_CHANNEL_TOKEN", "")
+log = logging.getLogger(__name__)
+
+LINE_API = "https://api.line.me/v2/bot"
+LP_URL = "https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=line&utm_medium=alert"
+
+MODE = os.environ.get("NOTIFY_MODE", "dry").lower()
+# ほかの用途（手動のお知らせなど）のために残しておく通数
+QUOTA_RESERVE = int(os.environ.get("NOTIFY_QUOTA_RESERVE", "20"))
+# 同じ品目を続けて知らせない日数（安い日が何日も続いても、通数を使いすぎないように）
+REPEAT_DAYS = int(os.environ.get("NOTIFY_REPEAT_DAYS", "7"))
 
 
-def _headers():
-    return {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}
+def _token() -> str:
+    return os.environ.get("LINE_CHANNEL_TOKEN", "")
 
 
-def send_price_alert(item_label: str, per_unit: float, discount_pct: float, url: str):
-    """価格下落を友だち全員に通知する。"""
-    if not TOKEN:
-        raise EnvironmentError("LINE_CHANNEL_TOKEN が設定されていません")
+def _get(path: str) -> dict:
+    resp = requests.get(f"{LINE_API}{path}",
+                        headers={"Authorization": f"Bearer {_token()}"}, timeout=10)
+    resp.raise_for_status()
+    return resp.json()
 
-    text = (
-        f"🏷️ {item_label} が安くなりました\n"
-        f"\n"
-        f"1枚 {per_unit:.1f}円\n"
-        f"いつもより約{discount_pct:.0f}%安い\n"
-        f"\n"
-        f"{url}"
-    )
 
+def build_message(candidates: list[dict]) -> str:
+    """安くなった品目をまとめた1通の文を作る。安い割合が大きい順に並べる。"""
+    lines = ["🏷️ 今日、いつもより安いおむつがあります", ""]
+    for c in sorted(candidates, key=lambda c: -c["discount_pct"]):
+        source = "楽天市場" if c["best"]["source"] == "rakuten" else "Yahoo!ショッピング"
+        lines += [
+            f"■ {c['item']['label']}",
+            f"1枚 {c['best']['per_unit']:.1f}円（いつもより約{c['discount_pct']:.0f}%安い・{source}）",
+            c["best"]["url"],
+            "",
+        ]
+    lines += [
+        "※ 送料無料・ポイントを差し引いた1枚の値段です。値段は調べた時点のもので、売り切れや値上がりすることがあります。",
+        "お知らせが不要になったら、このアカウントをブロックすると止まります。",
+        "",
+        "しくみはこちら",
+        LP_URL,
+    ]
+    return "\n".join(lines)
+
+
+def quota_status(today: str) -> dict:
+    """今月の上限・使った通数・配信が届く人数を返す。分からない値は None。"""
+    status = {"limit": None, "used": None, "recipients": None}
+    quota = _get("/message/quota")
+    if quota.get("type") == "limited":
+        status["limit"] = int(quota["value"])
+    status["used"] = int(_get("/message/quota/consumption")["totalUsage"])
+    # 友だちの人数は前の日の集計を使う（当日分はまだ出ない）
+    yesterday = (date.fromisoformat(today) - timedelta(days=1)).strftime("%Y%m%d")
+    followers = _get(f"/insight/followers?date={yesterday}")
+    if followers.get("status") == "ready":
+        # targetedReaches = ブロックした人などを除いた、配信が届く人数
+        status["recipients"] = int(followers.get("targetedReaches") or followers.get("followers") or 0)
+    return status
+
+
+def can_send(status: dict) -> tuple[bool, str]:
+    """今月の残り通数で、友だち全員に送れるかを判断する。"""
+    if status["recipients"] is None:
+        return False, "配信が届く人数が分からない"
+    if status["limit"] is None:
+        return True, "通数の上限なし"
+    left = status["limit"] - status["used"] - QUOTA_RESERVE
+    if status["recipients"] > left:
+        return False, (f"今月の残りが足りない（上限{status['limit']}・使用{status['used']}・"
+                       f"予備{QUOTA_RESERVE}・必要{status['recipients']}）")
+    return True, f"残り{left}通・必要{status['recipients']}通"
+
+
+def broadcast(text: str):
     resp = requests.post(
-        f"{LINE_API}/broadcast",
-        headers=_headers(),
+        f"{LINE_API}/message/broadcast",
+        headers={"Authorization": f"Bearer {_token()}", "Content-Type": "application/json"},
         json={"messages": [{"type": "text", "text": text}]},
         timeout=10,
     )
     resp.raise_for_status()
-    return resp.status_code
+
+
+def notify(today: str, candidates: list[dict], already_sent_today: bool,
+           recent_item_ids: set[str]) -> dict | None:
+    """お知らせを1通にまとめて送る（dry なら送らずにログに出す）。
+
+    送った（dry なら送るはずだった）ときは記録用の dict を返す。送らなかったときは None。
+    LINE への送信が失敗したときは例外をそのまま投げる。
+    """
+    if MODE == "off":
+        log.info("NOTIFY_MODE=off のため、お知らせは送りません")
+        return None
+    if already_sent_today:
+        log.info("%s のお知らせは送信済みのため、送りません", today)
+        return None
+
+    targets = [c for c in candidates if c["item"]["id"] not in recent_item_ids]
+    skipped = [c["item"]["label"] for c in candidates if c["item"]["id"] in recent_item_ids]
+    if skipped:
+        log.info("過去%d日に知らせた品目は送りません: %s", REPEAT_DAYS, "、".join(skipped))
+    if not targets:
+        return None
+
+    text = build_message(targets)
+    status = {"limit": None, "used": None, "recipients": None}
+    if _token():
+        status = quota_status(today)
+        ok, reason = can_send(status)
+    else:
+        ok, reason = False, "LINE_CHANNEL_TOKEN がない"
+
+    if MODE != "send":
+        log.info("【dry】送るはずだったお知らせ（%s）：\n%s", reason, text)
+        return {"mode": "dry", "item_ids": [c["item"]["id"] for c in targets],
+                "recipients": status["recipients"]}
+
+    if not ok:
+        log.warning("お知らせを送りません: %s", reason)
+        return None
+    broadcast(text)
+    log.info("お知らせを %s 人に送りました（%s）", status["recipients"], reason)
+    return {"mode": "send", "item_ids": [c["item"]["id"] for c in targets],
+            "recipients": status["recipients"]}

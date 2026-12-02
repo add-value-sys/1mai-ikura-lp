@@ -3,7 +3,8 @@
   1. 全対象商品を Yahoo!ショッピングと楽天市場（RAKUTEN_APP_ID があるとき）で検索
   2. 1枚あたりの値段を計算してDBに保存
   3. その日の最安値が「いつもの最安値」（過去30日の毎日の最安値の中央値）より
-     NOTIFY_THRESHOLD 以上安ければ、通知候補としてログに出力（通知は後で実装）
+     NOTIFY_THRESHOLD 以上安ければ、通知候補にする
+  4. 通知候補を1通にまとめて LINE で友だち全員に送る（notify.py。NOTIFY_MODE=dry なら送らずログだけ）
 """
 import logging
 import os
@@ -14,6 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import db
+import notify
 import rakuten_client
 import yahoo_client
 from items import ITEMS
@@ -42,11 +44,12 @@ def run():
     today = date.today().isoformat()
     if db.has_prices(today) and os.environ.get("FORCE_CRAWL", "").lower() != "true":
         log.info("%s の値段は取得済みのため、何もしません（取り直すときは FORCE_CRAWL=true）", today)
-        return 0
+        return 0, False
     log.info("クロール開始: %s", today)
 
     notify_candidates = []
     failed = 0
+    notify_error = False
 
     sources = [("Yahoo!", yahoo_client.search, "query_yahoo")]
     if rakuten_client.enabled():
@@ -114,16 +117,31 @@ def run():
                 c["discount_pct"],
                 c["best"]["url"],
             )
+        try:
+            mode = "send" if notify.MODE == "send" else "dry"
+            sent = notify.notify(
+                today, notify_candidates,
+                already_sent_today=db.notified_on(today, mode),
+                recent_item_ids=db.recently_notified_items(today, mode, notify.REPEAT_DAYS),
+            )
+            if sent:
+                db.record_notification(today, sent["mode"], sent["item_ids"], sent["recipients"])
+        except Exception as e:
+            log.error("LINE のお知らせでエラー: %s", e)
+            notify_error = True
     else:
         log.info("通知候補なし")
 
     log.info("クロール完了（取得できなかった品目: %d / %d）", failed, len(ITEMS))
-    return failed
+    return failed, notify_error
 
 
 if __name__ == "__main__":
-    failed = run()
+    failed, notify_error = run()
     # 全品目で取得できなかったら失敗として終わる（GitHub Actions で赤くなり、メールで気づける）
     if failed == len(ITEMS):
         log.error("全品目で価格を取得できませんでした。YAHOO_APP_ID・RAKUTEN_APP_ID と API の状態を確認してください")
+        sys.exit(1)
+    # お知らせの送信に失敗したときも気づけるように失敗で終わる（値段は保存済み）
+    if notify_error:
         sys.exit(1)

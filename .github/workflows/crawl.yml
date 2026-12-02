@@ -51,5 +51,6 @@ jobs:
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           PYTHONUTF8: '1'
           TZ: Asia/Tokyo                                         # 「今日」を日本時間で数える
+          NOTIFY_MODE: dry                                       # 送らずにログだけ。本番は send に変える
           FORCE_CRAWL: ${{ github.event_name == 'workflow_dispatch' }}
         run: python main.py

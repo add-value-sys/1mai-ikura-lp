@@ -37,6 +37,17 @@ def init():
             )
         """)
         c.execute("CREATE INDEX IF NOT EXISTS idx_date_item ON prices(date, item_id)")
+        # LINE のお知らせの記録（mode: send=本当に送った / dry=送るはずだった）
+        c.execute("""
+            CREATE TABLE IF NOT EXISTS notifications (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                date        TEXT NOT NULL,
+                mode        TEXT NOT NULL,
+                item_ids    TEXT NOT NULL,
+                recipients  INTEGER,
+                created_at  TEXT DEFAULT (datetime('now','localtime'))
+            )
+        """)
 
 
 def save_prices(today: str, item_id: str, rows: list[dict]):
@@ -48,6 +59,28 @@ def save_prices(today: str, item_id: str, rows: list[dict]):
                VALUES (:date, :item_id, :source, :name, :price, :count, :per_unit, :url, :seller, :image)""",
             [{"date": today, "item_id": item_id, **r} for r in rows],
         )
+
+
+def record_notification(today: str, mode: str, item_ids: list[str], recipients: int | None):
+    with conn() as c:
+        c.execute("INSERT INTO notifications (date, mode, item_ids, recipients) VALUES (?, ?, ?, ?)",
+                  (today, mode, ",".join(item_ids), recipients))
+
+
+def notified_on(today: str, mode: str) -> bool:
+    """その日に、同じ mode のお知らせをもう出したか。"""
+    with conn() as c:
+        return c.execute("SELECT 1 FROM notifications WHERE date=? AND mode=? LIMIT 1",
+                         (today, mode)).fetchone() is not None
+
+
+def recently_notified_items(today: str, mode: str, days: int) -> set[str]:
+    """今日より前の days 日間に、同じ mode で知らせた品目の id。"""
+    since = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    with conn() as c:
+        rows = c.execute("SELECT item_ids FROM notifications WHERE mode=? AND date>=? AND date<?",
+                         (mode, since, today)).fetchall()
+    return {i for r in rows for i in r["item_ids"].split(",") if i}
 
 
 def has_prices(today: str) -> bool:
