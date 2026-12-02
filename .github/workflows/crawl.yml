@@ -17,6 +17,12 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write          # 管理画面用の status ブランチに書き込むため
+    env:
+      TZ: Asia/Tokyo           # 「今日」を日本時間で数える
+      NOTIFY_MODE: dry         # LINE のお知らせ。dry=送らずにログだけ。本番は send に変える
+      PYTHONUTF8: '1'
     defaults:
       run:
         working-directory: crawler
@@ -49,8 +55,26 @@ jobs:
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
-          PYTHONUTF8: '1'
-          TZ: Asia/Tokyo                                         # 「今日」を日本時間で数える
-          NOTIFY_MODE: dry                                       # 送らずにログだけ。本番は send に変える
           FORCE_CRAWL: ${{ github.event_name == 'workflow_dispatch' }}
         run: python main.py
+
+      # ここから下は管理画面（admin.html）用。失敗しても値段の取得は失敗扱いにしない
+      - name: 管理画面用の状況ファイルを作る
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+        run: python status.py
+
+      - name: 状況ファイルを status ブランチに置く
+        if: ${{ !cancelled() && hashFiles('crawler/status.json') != '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/status" && cp status.json "$RUNNER_TEMP/status/" && cd "$RUNNER_TEMP/status"
+          git init -q -b status
+          git add status.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com"             commit -q -m "管理画面の状況を更新"
+          # 履歴は要らないので、毎回1コミットで上書きする
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" status

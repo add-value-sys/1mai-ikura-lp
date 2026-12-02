@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>管理画面｜1枚いくら</title>
+<!-- 運営者用。検索に出さず、LP やサイトマップからもリンクしない。GA4 も入れない（集計に混ざらないように） -->
+<style>
+:root {
+  --paper: #fbfaf6; --surface: #ffffff; --ink: #1d2433; --muted: #5d6576; --rule: #e3e1d8;
+  --tag: #ffd84d; --tag-ink: #3a2e00; --good: #1f8a5b; --bad: #b42318; --series: #257de0;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #14181f; --surface: #1c222c; --ink: #eef0f4; --muted: #a7afbd; --rule: #2f3744;
+          --good: #4cc38a; --bad: #ff8a80; --series: #338ced; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2 { font-family: var(--font-display); line-height: 1.35; margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+header { padding: 20px 0 8px; }
+header .wrap { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.logo { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px 8px 8px 2px;
+  background: var(--tag); color: var(--tag-ink); font-family: var(--font-num); font-size: .85rem; transform: rotate(-6deg); }
+.logo small { font-family: var(--font-body); font-weight: 700; font-size: .85rem; color: var(--muted); }
+.updated { margin-left: auto; font-size: .82rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+
+main { padding: 12px 0 56px; display: grid; gap: 28px; }
+section { display: grid; gap: 10px; }
+h2 { font-size: 1.05rem; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+.err { border-color: var(--bad); color: var(--bad); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 2px; align-content: start; }
+.tile .label { font-size: .82rem; color: var(--muted); font-weight: 700; }
+.tile .value { font-family: var(--font-num); font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+.tile .value small { font-size: .95rem; color: var(--muted); font-weight: 400; }
+.tile .sub { font-size: .8rem; color: var(--muted); }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+td.n, th.n { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); white-space: nowrap; }
+.badge.ok { color: var(--good); border-color: currentColor; }
+.badge.ng { color: var(--bad); border-color: currentColor; }
+.badge.wait { color: var(--muted); }
+.badge.cheap { background: var(--tag); color: var(--tag-ink); border-color: var(--tag); }
+
+.chart-head { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 8px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid line { stroke: var(--rule); stroke-width: 1; }
+.chart .axis text { fill: var(--muted); font-size: 11px; font-family: var(--font-num); }
+.chart .line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+.chart .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .ref-label { fill: var(--muted); font-size: 11px; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 6px 10px; font-size: .8rem; box-shadow: 0 4px 16px rgb(0 0 0 / .12); white-space: nowrap; transform: translate(-50%, -110%); }
+.tip strong { font-family: var(--font-num); font-size: 1rem; display: block; }
+details summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+.note { font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./"><span class="mark">¥1</span>1枚いくら <small>管理画面</small></a>
+    <div class="updated"><span id="updated">読み込み中…</span><button type="button" id="reload">更新</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card err" id="error" hidden></div>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">いまの状況</h2>
+    <div class="tiles">
+      <div class="card tile"><span class="label">LINE の友だち</span><span class="value" id="t-friends">–</span><span class="sub" id="t-friends-sub"></span></div>
+      <div class="card tile"><span class="label">今月の配信通数</span><span class="value" id="t-quota">–</span><span class="sub" id="t-quota-sub"></span></div>
+      <div class="card tile"><span class="label">最新の値段</span><span class="value" id="t-latest">–</span><span class="sub" id="t-latest-sub"></span></div>
+      <div class="card tile"><span class="label">LINE のお知らせ</span><span class="value" id="t-mode">–</span><span class="sub" id="t-mode-sub"></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-runs">
+    <h2 id="h-runs">取得の実行（GitHub Actions）</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>開始</th><th>きっかけ</th><th>結果</th><th class="n">かかった時間</th><th>予定からの遅れ</th></tr></thead>
+        <tbody id="runs"><tr><td colspan="5" class="muted">読み込み中…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">予約は 06:07・07:37・09:07。その日の分が取れていれば、2回目以降は数十秒ですぐ終わります。</p>
+  </section>
+
+  <section aria-labelledby="h-items">
+    <h2 id="h-items">品目ごとの値段（1枚あたり・円）</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>品目</th><th class="n">最安</th><th class="n">安い店<br>(下から10%)</th><th class="n">真ん中</th><th class="n">出品数</th><th class="n">いつもの<br>最安</th><th>判定</th><th>最安のお店</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <p class="note">送料無料の出品のみ・ポイントを差し引いた値段。「いつもの最安」は過去30日の毎日の最安値の中央値です。</p>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <div class="chart-head">
+      <h2 id="h-chart">毎日の最安値の推移</h2>
+      <label>品目 <select id="item-select"></select></label>
+    </div>
+    <div class="card">
+      <div class="chart" id="chart"></div>
+      <details>
+        <summary>表で見る</summary>
+        <div class="scroll"><table><thead><tr><th>日付</th><th class="n">最安（円/枚）</th><th class="n">出品数</th></tr></thead><tbody id="history"></tbody></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <h2 id="h-notes">お知らせの記録</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>日付</th><th>種類</th><th>品目</th><th class="n">届けた人数</th></tr></thead>
+        <tbody id="notes"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const REPO = "add-value-sys/1mai-ikura-lp";
+// 手元で確かめるとき（localhost）は、同じフォルダの status.json を読む
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const STATUS_URL = LOCAL ? "status.json" : `https://raw.githubusercontent.com/${REPO}/status/status.json`;
+const RUNS_URL = `https://api.github.com/repos/${REPO}/actions/workflows/crawl.yml/runs?per_page=12`;
+const SCHEDULES = [[6, 7], [7, 37], [9, 7]];   // crawl.yml の予約（日本時間）
+
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 1) => (v == null ? "–" : Number(v).toFixed(d));
+const jst = (iso, opt = {}) => new Date(iso).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", ...opt });
+
+function el(tag, attrs = {}, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const c of children) e.append(c instanceof Node ? c : document.createTextNode(c ?? ""));
+  return e;
+}
+const td = (text, cls) => el("td", cls ? { class: cls } : {}, text);
+const badge = (text, cls) => el("span", { class: `badge ${cls}` }, text);
+function setRows(tbody, rows, cols, empty) {
+  tbody.replaceChildren(...(rows.length ? rows : [el("tr", {}, el("td", { colspan: cols, class: "muted" }, empty))]));
+}
+
+// ---------- 状況ファイル ----------
+let status = null;
+
+function renderTiles(s) {
+  const line = s.line;
+  if (!line) {
+    $("t-friends").textContent = "–"; $("t-friends-sub").textContent = "LINE の鍵がないため取得していません";
+  } else if (line.error) {
+    $("t-friends").textContent = "–"; $("t-friends-sub").textContent = "取得エラー: " + line.error;
+  } else {
+    $("t-friends").replaceChildren(fmt(line.followers, 0), el("small", {}, " 人"));
+    const d = line.followers_date ? `${line.followers_date.slice(4, 6) * 1}/${line.followers_date.slice(6) * 1} 時点` : "";
+    $("t-friends-sub").textContent = line.followers_status === "ready"
+      ? `${d}・配信が届く ${fmt(line.targeted_reaches, 0)} 人・ブロック ${fmt(line.blocks, 0)} 人`
+      : `${d}の集計はまだありません（翌日に出ます）`;
+    $("t-quota").replaceChildren(fmt(line.used, 0), el("small", {}, line.limit ? ` / ${line.limit} 通` : " 通"));
+    if (line.limit && line.targeted_reaches) {
+      const left = line.limit - line.used - s.settings.quota_reserve;
+      $("t-quota-sub").textContent = `今月あと約 ${Math.max(0, Math.floor(left / line.targeted_reaches))} 回送れる（予備 ${s.settings.quota_reserve} 通を除く）`;
+    } else {
+      $("t-quota-sub").textContent = line.limit ? "1回の配信で、友だちの人数分を使います" : "通数の上限なし";
+    }
+  }
+  if (s.latest_date) {
+    const [, m, d] = s.latest_date.split("-");
+    $("t-latest").textContent = `${m * 1}/${d * 1}`;
+    const ok = s.items.filter((i) => i.listings > 0).length;
+    $("t-latest-sub").textContent = `${ok} / ${s.items.length} 品目を取得・Yahoo!ショッピング`;
+  }
+  const mode = s.settings.notify_mode;
+  $("t-mode").textContent = mode === "send" ? "送信中" : mode === "off" ? "停止" : "試運転";
+  $("t-mode-sub").textContent = (mode === "send" ? "安い日に友だち全員へ1日1通" : mode === "off" ? "お知らせは作りません" : "送らずに、送るはずだった文をログに出す")
+    + `・いつもより${s.settings.notify_threshold_pct}%以上安い日`;
+}
+
+function verdict(item, s) {
+  if (!item.best) return badge("取得なし", "ng");
+  if (item.history_days < s.settings.min_history_days)
+    return badge(`判断まであと${s.settings.min_history_days - item.history_days}日`, "wait");
+  if (item.usual_best == null) return badge("–", "wait");
+  const pct = (1 - item.best.per_unit / item.usual_best) * 100;
+  if (pct >= s.settings.notify_threshold_pct) return badge(`いつもより${pct.toFixed(0)}%安い`, "cheap");
+  if (Math.abs(pct) < 0.5) return el("span", { class: "muted" }, "いつもと同じくらい");
+  return el("span", { class: "muted" }, pct >= 0 ? `いつもより${pct.toFixed(0)}%安い` : `いつもより${(-pct).toFixed(0)}%高い`);
+}
+
+function renderItems(s) {
+  setRows($("items"), s.items.map((i) => {
+    const shop = i.best && /^https?:\/\//.test(i.best.url || "")
+      ? el("a", { href: i.best.url, target: "_blank", rel: "noopener" }, i.best.seller || "お店")
+      : (i.best?.seller || "–");
+    const bestCell = td("", "n");
+    bestCell.append(el("strong", {}, fmt(i.best?.per_unit)));
+    if (i.best) bestCell.append(el("div", { class: "muted" }, `${i.best.price.toLocaleString()}円/${i.best.count}枚`));
+    return el("tr", {}, td(i.label), bestCell, td(fmt(i.p10), "n"), td(fmt(i.median), "n"), td(fmt(i.listings, 0), "n"),
+      td(fmt(i.usual_best), "n"), el("td", {}, verdict(i, s)), el("td", {}, shop));
+  }), 8, "まだ値段がありません");
+
+  const sel = $("item-select");
+  const keep = sel.value;
+  sel.replaceChildren(...s.items.map((i) => el("option", { value: i.id }, i.label)));
+  if (keep && s.items.some((i) => i.id === keep)) sel.value = keep;
+  renderChart();
+}
+
+function renderNotes(s) {
+  setRows($("notes"), s.notifications.map((n) => el("tr", {},
+    td(n.date), el("td", {}, n.mode === "send" ? badge("送信", "ok") : badge("試運転", "wait")),
+    td(n.items.join("、")), td(n.recipients == null ? "–" : `${n.recipients}人`, "n"))),
+    4, "まだありません（安い日の判定は、データが7日分たまってから始まります）");
+}
+
+// ---------- 推移のグラフ（1品目・1本の線） ----------
+function renderChart() {
+  const box = $("chart");
+  const item = status?.items.find((i) => i.id === $("item-select").value);
+  const hist = (item?.history || []).filter((h) => h.best != null);
+  setRows($("history"), [...hist].reverse().map((h) => el("tr", {}, td(h.date), td(fmt(h.best), "n"), td(fmt(h.listings, 0), "n"))), 3, "データなし");
+  if (!hist.length) { box.replaceChildren(el("p", { class: "muted" }, "データがありません")); return; }
+
+  const W = 960, H = 280, L = 48, R = 16, T = 16, B = 28;
+  const vals = hist.map((h) => h.best).concat(item.usual_best != null ? [item.usual_best] : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max((hi - lo) * 0.15, 1);
+  lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+  const x = (i) => hist.length === 1 ? (L + W - R) / 2 : L + (i / (hist.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${item.label} の毎日の最安値（円/枚）` });
+  const grid = s("g", { class: "grid" }), axis = s("g", { class: "axis" });
+  const step = Math.max(1, Math.ceil((hi - lo) / 4));
+  for (let v = lo; v <= hi; v += step) {
+    grid.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+    axis.append(s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+  }
+  const every = Math.max(1, Math.ceil(hist.length / 8));
+  hist.forEach((h, i) => {
+    if (i % every === 0 || i === hist.length - 1)
+      axis.append(s("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, h.date.slice(5).replace("-", "/")));
+  });
+  svg.append(grid, axis);
+  if (item.usual_best != null) {
+    svg.append(s("line", { class: "ref", x1: L, x2: W - R, y1: y(item.usual_best), y2: y(item.usual_best) }));
+    svg.append(s("text", { class: "ref-label", x: L + 6, y: y(item.usual_best) - 6, "text-anchor": "start" }, `いつもの最安 ${fmt(item.usual_best)}円`));
+  }
+  svg.append(s("path", { class: "line", d: hist.map((h, i) => `${i ? "L" : "M"}${x(i)},${y(h.best)}`).join("") }));
+  const last = hist.length - 1;
+  svg.append(s("circle", { class: "dot", cx: x(last), cy: y(hist[last].best), r: 5 }));
+
+  // ホバー：縦線が一番近い日に吸い付き、その日の値を出す
+  const cross = s("line", { class: "cross", y1: T, y2: H - B, visibility: "hidden" });
+  const hoverDot = s("circle", { class: "dot", r: 5, visibility: "hidden" });
+  const hit = s("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", tabindex: 0 });
+  svg.append(cross, hoverDot, hit);
+  const tip = el("div", { class: "tip", hidden: "" });
+  let cur = last;
+  const show = (i) => {
+    cur = i;
+    const h = hist[i], px = x(i), py = y(h.best);
+    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
+    hoverDot.setAttribute("cx", px); hoverDot.setAttribute("cy", py); hoverDot.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("strong", {}, `${fmt(h.best)}円/枚`), `${h.date.slice(5).replace("-", "/")}・出品 ${h.listings}件`);
+    const rect = svg.getBoundingClientRect(), k = rect.width / W;
+    tip.style.left = `${px * k}px`; tip.style.top = `${py * k}px`; tip.hidden = false;
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); hoverDot.setAttribute("visibility", "hidden"); tip.hidden = true; };
+  hit.addEventListener("pointermove", (e) => {
+    const rect = svg.getBoundingClientRect(), vx = (e.clientX - rect.left) * W / rect.width;
+    let best = 0;
+    hist.forEach((_, i) => { if (Math.abs(x(i) - vx) < Math.abs(x(best) - vx)) best = i; });
+    show(best);
+  });
+  hit.addEventListener("pointerleave", hide);
+  hit.addEventListener("focus", () => show(cur));
+  hit.addEventListener("blur", hide);
+  hit.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { show(Math.max(0, cur - 1)); e.preventDefault(); }
+    if (e.key === "ArrowRight") { show(Math.min(last, cur + 1)); e.preventDefault(); }
+  });
+  box.replaceChildren(svg, tip);
+}
+
+// ---------- 実行の記録（GitHub の公開 API） ----------
+function delayText(run) {
+  if (run.event !== "schedule") return "–";
+  const start = new Date(run.created_at);
+  const t = new Date(start.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+  const mins = t.getHours() * 60 + t.getMinutes();
+  // 開始時刻より前で一番近い予約を「その回」とみなす（前の日の予約からの遅れも数える）
+  let diff = Infinity;
+  for (const [h, m] of SCHEDULES) {
+    let d = mins - (h * 60 + m);
+    if (d < 0) d += 24 * 60;
+    diff = Math.min(diff, d);
+  }
+  return diff < 60 ? `${diff}分` : `${Math.floor(diff / 60)}時間${diff % 60}分`;
+}
+
+async function loadRuns() {
+  try {
+    const res = await fetch(RUNS_URL, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const { workflow_runs: runs } = await res.json();
+    setRows($("runs"), runs.map((r) => {
+      const secs = (new Date(r.updated_at) - new Date(r.run_started_at || r.created_at)) / 1000;
+      const result = r.status !== "completed" ? badge(r.status === "in_progress" ? "実行中" : "待ち", "wait")
+        : r.conclusion === "success" ? badge("成功", "ok") : badge(r.conclusion === "cancelled" ? "取り消し" : "失敗", "ng");
+      const link = el("a", { href: r.html_url, target: "_blank", rel: "noopener" }, jst(r.created_at));
+      return el("tr", {}, el("td", {}, link), td(r.event === "schedule" ? "予約" : r.event === "workflow_dispatch" ? "手動" : r.event),
+        el("td", {}, result), td(r.status === "completed" ? `${Math.round(secs)}秒` : "–", "n"), td(delayText(r)));
+    }), 5, "実行の記録がありません");
+  } catch (e) {
+    setRows($("runs"), [], 5, `読み込めませんでした（${e.message}）`);
+  }
+}
+
+async function loadStatus() {
+  const res = await fetch(`${STATUS_URL}?t=${Date.now()}`, { cache: "no-store" });
+  if (res.status === 404) throw new Error("状況ファイルがまだありません。次の取得の実行で作られます。");
+  if (!res.ok) throw new Error(`状況ファイルを読み込めませんでした（${res.status}）`);
+  return res.json();
+}
+
+async function load() {
+  $("error").hidden = true;
+  $("updated").textContent = "読み込み中…";
+  loadRuns();
+  try {
+    status = await loadStatus();
+    renderTiles(status); renderItems(status); renderNotes(status);
+    $("updated").textContent = `状況: ${jst(status.generated_at)} 時点`;
+  } catch (e) {
+    $("error").textContent = e.message; $("error").hidden = false;
+    $("updated").textContent = "";
+  }
+}
+
+$("item-select").addEventListener("change", renderChart);
+$("reload").addEventListener("click", load);
+window.addEventListener("resize", () => { if (status) renderChart(); });
+load();
+</script>
+</body>
+</html>
