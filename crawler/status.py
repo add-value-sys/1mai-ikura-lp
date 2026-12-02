@@ -87,8 +87,11 @@ def line_status(today: str) -> dict | None:
             "blocks": f.get("blocks"),
         }
     except Exception as e:
-        log.error("LINE の状況を取得できませんでした: %s", e)
-        return {"error": str(e)}
+        # status.json は公開されるので、エラーの本文（鍵の中身が入ることがある）は書かず、種類だけ残す
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        kind = f"HTTP {code}" if code else type(e).__name__
+        log.error("LINE の状況を取得できませんでした: %s", kind)
+        return {"error": kind}
 
 
 def build() -> dict:
