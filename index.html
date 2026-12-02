@@ -28,7 +28,16 @@
 
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z8D9JV0B5B');</script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
+// 運営者のアクセスを集計から外す：一度 ?internal=1 を付けて開いたブラウザは「内部トラフィック」として送る（?internal=0 で解除）。
+// GA4 の「データフィルタ（内部トラフィック）」が traffic_type=internal のアクセスを除外する。
+(function(){var internal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+try{var q=new URLSearchParams(location.search).get('internal');
+if(q==='1')localStorage.setItem('ga_internal','1');if(q==='0')localStorage.removeItem('ga_internal');
+internal=internal||localStorage.getItem('ga_internal')==='1';}catch(e){}
+gtag('config','G-Z8D9JV0B5B',internal?{traffic_type:'internal'}:{});})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,16 +307,16 @@ footer .wrap { display: grid; gap: 8px; }
             <tr><th>品目</th><th class="n">安い店の値段</th><th class="n">真ん中の値段</th><th class="n">差</th></tr>
           </thead>
           <tbody>
-            <tr><td>グーン パンツ M</td><td class="n">24.3円/枚</td><td class="n">31.8円/枚</td><td class="n diff">24%</td></tr>
-            <tr><td>パンパース パンツ ビッグ</td><td class="n">47.5円/枚</td><td class="n">60.4円/枚</td><td class="n diff">21%</td></tr>
-            <tr><td>メリーズ パンツ L</td><td class="n">35.4円/枚</td><td class="n">44.6円/枚</td><td class="n diff">21%</td></tr>
-            <tr><td>ムーニー テープ L</td><td class="n">41.2円/枚</td><td class="n">51.2円/枚</td><td class="n diff">20%</td></tr>
-            <tr><td>ムーニー パンツ M</td><td class="n">32.6円/枚</td><td class="n">40.0円/枚</td><td class="n diff">18%</td></tr>
-            <tr><td>パンパース パンツ L</td><td class="n">39.9円/枚</td><td class="n">48.2円/枚</td><td class="n diff">17%</td></tr>
+            <tr><td>ムーニー パンツ M</td><td class="n">34.8円/枚</td><td class="n">45.4円/枚</td><td class="n diff">23%</td></tr>
+            <tr><td>パンパース パンツ L</td><td class="n">40.3円/枚</td><td class="n">51.2円/枚</td><td class="n diff">21%</td></tr>
+            <tr><td>グーン パンツ M</td><td class="n">27.0円/枚</td><td class="n">33.8円/枚</td><td class="n diff">20%</td></tr>
+            <tr><td>ムーニー テープ L</td><td class="n">42.2円/枚</td><td class="n">53.0円/枚</td><td class="n diff">20%</td></tr>
+            <tr><td>パンパース パンツ ビッグ</td><td class="n">48.4円/枚</td><td class="n">59.5円/枚</td><td class="n diff">19%</td></tr>
+            <tr><td>メリーズ パンツ L</td><td class="n">39.0円/枚</td><td class="n">47.5円/枚</td><td class="n diff">18%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="source">2026年11月27日 Yahoo!ショッピング調べ。送料無料の出品のみ、ポイントを差し引いた値段。「安い店の値段」は安い順で下から10%目の出品。ブランド単位でまとめているため、商品の種類（シリーズ）による差も含みます。</p>
+      <p class="source">2026年12月2日 Yahoo!ショッピング調べ。送料無料の出品のみ、ポイントを差し引いた値段。「安い店の値段」は安い順で下から10%目の出品。ブランド単位でまとめているため、商品の種類（シリーズ）による差も含みます。</p>
     </div>
   </section>
 

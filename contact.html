@@ -9,7 +9,16 @@
 
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z8D9JV0B5B');</script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
+// 運営者のアクセスを集計から外す：一度 ?internal=1 を付けて開いたブラウザは「内部トラフィック」として送る（?internal=0 で解除）。
+// GA4 の「データフィルタ（内部トラフィック）」が traffic_type=internal のアクセスを除外する。
+(function(){var internal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+try{var q=new URLSearchParams(location.search).get('internal');
+if(q==='1')localStorage.setItem('ga_internal','1');if(q==='0')localStorage.removeItem('ga_internal');
+internal=internal||localStorage.getItem('ga_internal')==='1';}catch(e){}
+gtag('config','G-Z8D9JV0B5B',internal?{traffic_type:'internal'}:{});})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
