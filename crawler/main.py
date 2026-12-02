@@ -1,5 +1,5 @@
 """
-毎日1回実行するバッチ。
+毎日1回実行するバッチ（GitHub Actions で1日3回予約し、その日の分が取れていれば何もしない）。
   1. 全対象商品を Yahoo!ショッピングと楽天市場（RAKUTEN_APP_ID があるとき）で検索
   2. 1枚あたりの値段を計算してDBに保存
   3. その日の最安値が「いつもの最安値」（過去30日の毎日の最安値の中央値）より
@@ -40,6 +40,9 @@ def judge(best_per_unit: float, usual: float | None, days: int) -> float | None:
 def run():
     db.init()
     today = date.today().isoformat()
+    if db.has_prices(today) and os.environ.get("FORCE_CRAWL", "").lower() != "true":
+        log.info("%s の値段は取得済みのため、何もしません（取り直すときは FORCE_CRAWL=true）", today)
+        return 0
     log.info("クロール開始: %s", today)
 
     notify_candidates = []

@@ -50,6 +50,12 @@ def save_prices(today: str, item_id: str, rows: list[dict]):
         )
 
 
+def has_prices(today: str) -> bool:
+    """その日の値段がもう保存されているか。"""
+    with conn() as c:
+        return c.execute("SELECT 1 FROM prices WHERE date=? LIMIT 1", (today,)).fetchone() is not None
+
+
 def get_percentile(item_id: str, pct: float, days: int = 30) -> float | None:
     """過去 days 日の per_unit の下から pct% 目の値を返す（安い基準の計算に使う）。"""
     since = (date.today() - timedelta(days=days)).isoformat()

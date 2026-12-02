@@ -1,9 +1,18 @@
 name: 毎日おむつ価格を取得
 
 on:
+  # GitHub の予約実行は混雑で何時間も遅れたり飛ばされたりするので、1日に3回予約する。
+  # その日（日本時間）の値段がもう取れていれば、2回目以降はすぐ終わる（main.py）。
   schedule:
-    - cron: '7 22 * * *'   # 毎日 07:07 JST（UTC 22:07）。混み合う0分を避ける
-  workflow_dispatch:         # 手動実行ボタン
+    - cron: '7 21 * * *'    # 06:07 JST。混み合う0分を避ける
+    - cron: '37 22 * * *'   # 07:37 JST
+    - cron: '7 0 * * *'     # 09:07 JST
+  workflow_dispatch:          # 手動実行ボタン（その日の分があっても取り直す）
+
+# 2つの実行が重なると、同じDBを別々に更新して片方の結果が消えるので、順番に動かす
+concurrency:
+  group: crawl
+  cancel-in-progress: false
 
 jobs:
   crawl:
@@ -41,4 +50,6 @@ jobs:
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           PYTHONUTF8: '1'
+          TZ: Asia/Tokyo                                         # 「今日」を日本時間で数える
+          FORCE_CRAWL: ${{ github.event_name == 'workflow_dispatch' }}
         run: python main.py
