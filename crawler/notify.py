@@ -27,7 +27,8 @@ REPEAT_DAYS = int(os.environ.get("NOTIFY_REPEAT_DAYS", "7"))
 
 
 def _token() -> str:
-    return os.environ.get("LINE_CHANNEL_TOKEN", "")
+    # 貼り付けたときに紛れ込む前後の空白・改行・BOM を除く
+    return os.environ.get("LINE_CHANNEL_TOKEN", "").strip().lstrip("﻿").strip()
 
 
 def _get(path: str) -> dict:

@@ -91,6 +91,9 @@ def line_status(today: str) -> dict | None:
         code = getattr(getattr(e, "response", None), "status_code", None)
         kind = f"HTTP {code}" if code else type(e).__name__
         log.error("LINE の状況を取得できませんでした: %s", kind)
+        if code == 401:
+            # 鍵の中身は出さず、長さだけ出す（長期のチャネルアクセストークンは170文字前後、チャネルシークレットは32文字）
+            log.error("LINE_CHANNEL_TOKEN の長さ: %d 文字", len(notify._token()))
         return {"error": kind}
 
 
