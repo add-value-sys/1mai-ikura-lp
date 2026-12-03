@@ -166,3 +166,20 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=line_openchat&utm_medi
 育児系：#育児 #子育て #赤ちゃん #新米ママ #新米パパ #育児記録
 おむつ：#おむつ #おむつ代 #パンパース #メリーズ #グーン #ムーニー
 節約：#節約 #節約生活 #節約育児 #ポイ活 #楽天 #Yahooショッピング
+
+## X 投稿④ 計算機の紹介（12/4 21:00 に予約、255/280）
+
+```
+おむつのパック、どっちが安いか一瞬で分かる計算機を作りました🧮
+
+値段・枚数・パック数・ポイントを入れるだけで
+・1枚あたりの値段
+・どっちが何円安いか
+・1年でいくら変わるか
+がすぐ出ます。
+
+無料・登録なしで使えます👇
+https://add-value-sys.github.io/1mai-ikura-lp/calc.html?utm_source=x&utm_medium=social&utm_campaign=prelaunch&utm_content=post4
+
+#おむつ #節約育児
+```
