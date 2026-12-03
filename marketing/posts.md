@@ -66,20 +66,18 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&ut
 
 （11/27 版はグーン パンツM：24.3円／31.8円・差24%）
 
-### 投稿③ 共感型（エンゲージメント狙い）
+### 投稿③ 共感型（2026/12/3 投稿 https://x.com/1mai_ikura/status/2128286002741735567 ・Xの文字数 275/280）
 ```
-おむつ爆買いして帰ったら翌日セールしてた経験、
-何度あることか…
+おむつをまとめ買いした翌日にセール…という経験、ありませんか？
 
-「安い日に買いたいけど、毎日チェックなんて無理」
+「安い日に買いたいけど、毎日チェックするのは無理」
 
-そういう悩みを解決するサービスを作っています。
-
-おむつの価格を毎日チェックして、
-いつもより安い日にLINEでお知らせします（無料）。
+なので、おむつの値段を毎日調べて、いつもより安い日だけLINEで知らせる無料サービスを作っています。
 
 先行登録はこちら↓
-https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&utm_campaign=prelaunch
+https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&utm_campaign=prelaunch&utm_content=post3
+
+#おむつ #節約育児
 ```
 
 ### 投稿④ 問いかけ型（返信を集める・リンクなし）
