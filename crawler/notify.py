@@ -18,6 +18,8 @@ log = logging.getLogger(__name__)
 
 LINE_API = "https://api.line.me/v2/bot"
 LP_URL = "https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=line&utm_medium=alert"
+# 友だちに「1枚いくら」を紹介する画面（LINE の公式の紹介リンク）
+RECOMMEND_URL = "https://line.me/R/nv/recommendOA/@667eogtp"
 
 MODE = os.environ.get("NOTIFY_MODE", "dry").lower()
 # ほかの用途（手動のお知らせなど）のために残しておく通数
@@ -55,6 +57,9 @@ def build_message(candidates: list[dict]) -> str:
         "",
         "しくみはこちら",
         LP_URL,
+        "",
+        "おむつを買うご家族やお友だちにも教える",
+        RECOMMEND_URL,
     ]
     return "\n".join(lines)
 
