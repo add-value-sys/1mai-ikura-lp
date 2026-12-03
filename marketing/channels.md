@@ -16,7 +16,7 @@
 
 | 手段 | 状況 | 手間 | 期待できる効果 | 注意点 |
 |---|---|---|---|---|
-| **note記事**（note.com/1mai_ikura） | ✅ 1本目を公開（2026/11/28）https://note.com/1mai_ikura/n/n692a603a65fc。2本目（12/2の6品目の比較）の下書きあり（[note2.md](note2.md)） | 小 | 検索から長く読まれる。「おむつ 1枚 値段」などで見つけてもらえる | 数字には調べ方の注記を残す |
+| **note記事**（note.com/1mai_ikura） | ✅ 1本目を公開（2026/11/28）https://note.com/1mai_ikura/n/n692a603a65fc。2本目（12/2の6品目の比較）を2026/12/3に公開 https://note.com/1mai_ikura/n/n0360270ac1d5 （[note2.md](note2.md)、`utm_content=note2`） | 小 | 検索から長く読まれる。「おむつ 1枚 値段」などで見つけてもらえる | 数字には調べ方の注記を残す |
 | **LINEオープンチャット** | 📝 文面あり（posts.md） | 中 | 育児中の人に直接届く | 宣伝禁止のグループが多い。管理人の許可を取ってから投稿する |
 | **Instagram**（@1mai_ikura） | ✅ アカウントあり（11/29）。アイコン・名前・自己紹介を設定済み。プロフィールのリンクはスマホのアプリで設定が必要。1回目の投稿（6枚のカルーセル）を11/29に公開 https://www.instagram.com/1mai_ikura/p/DgTRn2iE8Be/ 、2回目（12/2の値段・3枚）を12/2に公開 https://www.instagram.com/1mai_ikura/p/DgcjVxRH5XD/（[instagram/](instagram/)） | 中（画像はスクリプトで作れる） | 育児層が一番多い。計算例の画像がよく保存される | 投稿用の画像を作る必要がある |
 | **Threads** | ❌ 未開設 | 小（Xの文を流用） | Instagramとつながり、育児の話題が多い | Instagramのアカウントが先に必要 |
