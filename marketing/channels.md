@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | **note記事**（note.com/1mai_ikura） | ✅ 1本目を公開（2026/11/28）https://note.com/1mai_ikura/n/n692a603a65fc。2本目（12/2の6品目の比較）を2026/12/3に公開 https://note.com/1mai_ikura/n/n0360270ac1d5 （[note2.md](note2.md)、`utm_content=note2`） | 小 | 検索から長く読まれる。「おむつ 1枚 値段」などで見つけてもらえる | 数字には調べ方の注記を残す |
 | **LINEオープンチャット** | 📝 文面あり（posts.md） | 中 | 育児中の人に直接届く | 宣伝禁止のグループが多い。管理人の許可を取ってから投稿する |
-| **Instagram**（@1mai_ikura） | ✅ アカウントあり（11/29）。アイコン・名前・自己紹介を設定済み。プロフィールのリンクはスマホのアプリで設定が必要。1回目の投稿（6枚のカルーセル）を11/29に公開 https://www.instagram.com/1mai_ikura/p/DgTRn2iE8Be/ 、2回目（12/2の値段・3枚）を12/2に公開 https://www.instagram.com/1mai_ikura/p/DgcjVxRH5XD/（[instagram/](instagram/)） | 中（画像はスクリプトで作れる） | 育児層が一番多い。計算例の画像がよく保存される | 投稿用の画像を作る必要がある |
+| **Instagram**（@1mai_ikura） | ✅ アカウントあり（11/29）。アイコン・名前・自己紹介を設定済み。プロフィールのリンクはスマホのアプリで設定が必要。1回目の投稿（6枚のカルーセル）を11/29に公開 https://www.instagram.com/1mai_ikura/p/DgTRn2iE8Be/ 、2回目（12/2の値段・3枚）を12/2に公開 https://www.instagram.com/1mai_ikura/p/DgcjVxRH5XD/、3回目（12/3の値段で「1年に約3万円」・3枚）を12/3に公開 https://www.instagram.com/1mai_ikura/p/DgeIg5dH6-h/（[instagram/](instagram/)） | 中（画像はスクリプトで作れる） | 育児層が一番多い。計算例の画像がよく保存される | 投稿用の画像を作る必要がある |
 | **Threads** | ❌ 未開設 | 小（Xの文を流用） | Instagramとつながり、育児の話題が多い | Instagramのアカウントが先に必要 |
 | **育児Q&A・コミュニティ**（ママリなど） | ❌ | 中 | 「おむつどこで買うのが安い？」という質問への回答として紹介 | 宣伝扱いされやすい。規約を確認して、役立つ回答の一部として紹介する |
 | **LPに記事を追加（SEO）** | 🟡 1本目「今日のおむつ1枚あたりの値段」 https://add-value-sys.github.io/1mai-ikura-lp/prices.html を12/3に公開。status.json から毎朝自動で更新。サイトマップとトップ・フッターからリンク。登録ボタンは GA4 の `sign_up`（`button_position=prices`） | 大 | 「おむつ 1枚 値段」「パンパース 最安」などの検索から来てもらえる | 効果が出るまで数か月かかる。12/3 に Search Console で prices.html のインデックス登録をリクエスト済み。サイトマップは「取得できませんでした」のままだったので、同じ日に送り直した（URL を開くと200で取得でき、中身も正しい） |
