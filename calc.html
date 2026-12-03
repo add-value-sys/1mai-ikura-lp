@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おむつ1枚あたりの値段 計算機｜2つのパックの単価をくらべる｜1枚いくら</title>
+<meta name="description" content="おむつのパックの値段・枚数・パック数・ポイントを入れるだけで、1枚あたりの値段（単価）を計算。2つの商品をくらべて、どちらが何円安いか、1年でいくら変わるかも分かります。">
+<link rel="canonical" href="https://add-value-sys.github.io/1mai-ikura-lp/calc.html">
+<meta property="og:title" content="おむつ1枚あたりの値段 計算機｜1枚いくら">
+<meta property="og:description" content="値段・枚数・ポイントを入れるだけで、おむつ1枚の値段をくらべられます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://add-value-sys.github.io/1mai-ikura-lp/calc.html">
+<meta property="og:image" content="https://add-value-sys.github.io/1mai-ikura-lp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
+// 運営者のアクセスを集計から外す：一度 ?internal=1 を付けて開いたブラウザは「内部トラフィック」として送る（?internal=0 で解除）。
+(function(){var internal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+try{var q=new URLSearchParams(location.search).get('internal');
+if(q==='1')localStorage.setItem('ga_internal','1');if(q==='0')localStorage.removeItem('ga_internal');
+internal=internal||localStorage.getItem('ga_internal')==='1';}catch(e){}
+gtag('config','G-Z8D9JV0B5B',internal?{traffic_type:'internal'}:{});})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  fieldset { border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); padding: 16px 20px 20px; margin: 0; display: grid; gap: 12px; }
+  legend { font-family: var(--font-display); font-weight: 700; padding: 0 6px; }
+  label { display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
+  .field { display: flex; align-items: center; gap: 8px; }
+  input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; font-family: var(--font-num); font-size: 1.05rem;
+          color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+  .unit { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .per { font-family: var(--font-num); font-size: 1.6rem; color: var(--ink); }
+  .per small { font-family: var(--font-body); font-size: .85rem; color: var(--muted); }
+  .result { background: var(--surface); border: 2px solid var(--tag); border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; }
+  .result .big { font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; }
+  .result .num { font-family: var(--font-num); }
+  .win { color: var(--good); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="mark">÷</span>1枚いくら</a>
+    <span class="pr">本サービスはアフィリエイトプログラムを利用しています（広告）</span>
+  </div>
+</header>
+
+<main>
+  <article class="wrap doc">
+    <div>
+      <h1>おむつ1枚あたりの値段 計算機</h1>
+      <p class="meta">値段・枚数・ポイントを入れると、すぐに計算します</p>
+    </div>
+
+    <section aria-label="計算機">
+      <form class="pair" id="calc" onsubmit="return false">
+        <fieldset data-k="a">
+          <legend>商品A</legend>
+          <label>値段（税込・送料込み）<span class="field"><input inputmode="numeric" name="price" value="6763"><span class="unit">円</span></span></label>
+          <label>1パックの枚数<span class="field"><input inputmode="numeric" name="count" value="62"><span class="unit">枚</span></span></label>
+          <label>パック数<span class="field"><input inputmode="numeric" name="packs" value="3"><span class="unit">パック</span></span></label>
+          <label>もらえるポイント<span class="field"><input inputmode="numeric" name="points" value="0"><span class="unit">円分</span></span></label>
+          <p class="per" aria-live="polite"><small>1枚あたり</small> <span class="out">―</span></p>
+        </fieldset>
+        <fieldset data-k="b">
+          <legend>商品B</legend>
+          <label>値段（税込・送料込み）<span class="field"><input inputmode="numeric" name="price" value="7980"><span class="unit">円</span></span></label>
+          <label>1パックの枚数<span class="field"><input inputmode="numeric" name="count" value="58"><span class="unit">枚</span></span></label>
+          <label>パック数<span class="field"><input inputmode="numeric" name="packs" value="4"><span class="unit">パック</span></span></label>
+          <label>もらえるポイント<span class="field"><input inputmode="numeric" name="points" value="0"><span class="unit">円分</span></span></label>
+          <p class="per" aria-live="polite"><small>1枚あたり</small> <span class="out">―</span></p>
+        </fieldset>
+      </form>
+    </section>
+
+    <div class="result" id="result" aria-live="polite">
+      <p class="big">―</p>
+      <p class="note" id="year"></p>
+    </div>
+    <p class="note">最初に入っている数字は説明用の例です。1日に使う枚数：<input id="perDay" inputmode="numeric" value="7" style="max-width:5em;display:inline-block;min-height:36px"> 枚（1年の差の計算に使います）</p>
+
+    <section aria-labelledby="h-how">
+      <h2 id="h-how">計算のしかた</h2>
+      <p><strong>1枚あたりの値段 ＝（値段 − ポイント）÷（1パックの枚数 × パック数）</strong></p>
+      <ul>
+        <li><strong>送料</strong>：送料がかかるお店は、送料を足した値段でくらべます。</li>
+        <li><strong>ポイント</strong>：あとでもらえるポイントも、値段から引いておくと実際の負担に近くなります。</li>
+        <li><strong>サイズ</strong>：同じブランドでも、サイズが大きいほど1パックの枚数が減り、1枚の値段は上がります。くらべるときは同じサイズどうしで。</li>
+        <li><strong>シリーズ</strong>：同じブランドの中でもシリーズ（たとえば上位シリーズとふつうのシリーズ）で値段がちがいます。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-real">
+      <h2 id="h-real">実際は、お店によって約2割ちがいます</h2>
+      <p>Yahoo!ショッピングの出品を毎朝1枚あたりに直してくらべると、同じブランド・サイズでも、安い店と真ん中のお店で約2割の差がある品目がほとんどです。最新の値段は<a href="prices.html">今日のおむつ1枚あたりの値段</a>で公開しています。</p>
+    </section>
+
+    <div class="card">
+      <h2>毎日の計算は、おまかせください</h2>
+      <p>「1枚いくら」は、おむつの値段を毎朝自動で調べて、いつもより安い日だけLINEでお知らせする無料サービスです（いまは先行登録の受付中）。</p>
+      <a class="btn" id="signup" href="https://line.me/R/ti/p/@667eogtp" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="note"><a href="./#how">しくみをくわしく見る</a></p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="サイト内のリンク">
+      <a href="./">トップページ</a>
+      <a href="prices.html">今日の1枚あたりの値段</a>
+      <a href="calc.html" aria-current="page">1枚あたりの値段 計算機</a>
+      <a href="privacy.html">プライバシーポリシー・免責事項</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p>運営：アッドバリューシステム株式会社</p>
+  </div>
+</footer>
+
+<script>
+  const num = (v) => { const n = parseFloat(String(v).replace(/[,，円枚\s]/g, "").replace(/[０-９．]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))); return isFinite(n) ? n : NaN; };
+  const fmt = (v) => v.toFixed(1) + "円";
+  let used = false;
+
+  function per(fs) {
+    const g = (n) => num(fs.querySelector(`[name=${n}]`).value);
+    const price = g("price"), count = g("count"), packs = g("packs") || 1, points = g("points") || 0;
+    if (!(price > 0 && count > 0 && packs > 0)) return NaN;
+    return (price - points) / (count * packs);
+  }
+
+  function update() {
+    const [fa, fb] = document.querySelectorAll("fieldset");
+    const a = per(fa), b = per(fb);
+    fa.querySelector(".out").textContent = isNaN(a) ? "―" : fmt(a);
+    fb.querySelector(".out").textContent = isNaN(b) ? "―" : fmt(b);
+    const big = document.querySelector("#result .big"), year = document.getElementById("year");
+    if (isNaN(a) || isNaN(b)) { big.textContent = "値段と枚数を入れてください"; year.textContent = ""; return; }
+    const d = Math.abs(a - b);
+    if (d < 0.05) { big.textContent = "1枚あたりの値段は、ほぼ同じです"; year.textContent = ""; return; }
+    const win = a < b ? "A" : "B";
+    big.innerHTML = `商品<span class="win">${win}</span>のほうが、1枚 <span class="num win">${d.toFixed(1)}円</span> 安い`;
+    const day = num(document.getElementById("perDay").value);
+    year.textContent = day > 0 ? `1日${day}枚使うと、1年で約${Math.round(d * day * 365).toLocaleString("ja-JP")}円の差です。` : "";
+  }
+
+  document.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
+    update();
+    if (!used && typeof gtag === "function") { used = true; gtag("event", "calc_use"); }
+  }));
+  document.getElementById("signup").addEventListener("click", () => {
+    if (typeof gtag === "function") gtag("event", "sign_up", { method: "line", button_position: "calc" });
+  });
+  update();
+</script>
+</body>
+</html>
