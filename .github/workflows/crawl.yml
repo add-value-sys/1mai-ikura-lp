@@ -21,7 +21,7 @@ jobs:
       contents: write          # 管理画面用の status ブランチに書き込むため
     env:
       TZ: Asia/Tokyo           # 「今日」を日本時間で数える
-      NOTIFY_MODE: dry         # LINE のお知らせ。dry=送らずにログだけ。本番は send に変える
+      NOTIFY_MODE: send        # LINE のお知らせ。send=本番で送る。dry=送らずにログだけ（12/4 に send へ切り替え）
       PYTHONUTF8: '1'
     defaults:
       run:
