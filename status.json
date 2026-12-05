@@ -1,0 +1,353 @@
+{
+ "generated_at": "2026-12-05T16:29:27+09:00",
+ "latest_date": "2026-12-05",
+ "settings": {
+  "notify_mode": "send",
+  "notify_threshold_pct": 10,
+  "min_history_days": 7,
+  "repeat_days": 7,
+  "quota_reserve": 20
+ },
+ "items": [
+  {
+   "id": "goon_pants_m",
+   "label": "グーン パンツ M",
+   "listings": 88,
+   "best": {
+    "per_unit": 24.6,
+    "price": 4860,
+    "count": 198,
+    "seller": "ぱーそなるたのめーる",
+    "source": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/tanomail/9620104.html",
+    "name": "大王製紙　グーン　ぐんぐん吸収パンツ　Ｍサイズ（６−１２ｋｇ）　１セット（１９８枚：６６枚×３パック）（お取寄せ品)"
+   },
+   "p10": 26.7,
+   "median": 33.5,
+   "usual_best": 24.6,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 24.6,
+     "listings": 84
+    },
+    {
+     "date": "2026-11-30",
+     "best": 24.6,
+     "listings": 83
+    },
+    {
+     "date": "2026-12-01",
+     "best": 24.6,
+     "listings": 80
+    },
+    {
+     "date": "2026-12-02",
+     "best": 24.6,
+     "listings": 85
+    },
+    {
+     "date": "2026-12-03",
+     "best": 24.6,
+     "listings": 85
+    },
+    {
+     "date": "2026-12-04",
+     "best": 24.6,
+     "listings": 86
+    },
+    {
+     "date": "2026-12-05",
+     "best": 24.6,
+     "listings": 88
+    }
+   ]
+  },
+  {
+   "id": "pampers_pants_big",
+   "label": "パンパース パンツ ビッグ",
+   "listings": 100,
+   "best": {
+    "per_unit": 43.7,
+    "price": 2796,
+    "count": 64,
+    "seller": "Le futur",
+    "source": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/lefutur/dfhrt5445.html",
+    "name": "【パンツ ビッグサイズ】パンパース さらさらケア （12-22kg） 64枚 [オムツ]"
+   },
+   "p10": 47.7,
+   "median": 57.8,
+   "usual_best": 40.0,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 43.7,
+     "listings": 96
+    },
+    {
+     "date": "2026-11-30",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-01",
+     "best": 36.3,
+     "listings": 105
+    },
+    {
+     "date": "2026-12-02",
+     "best": 36.3,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-03",
+     "best": 36.3,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-04",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-05",
+     "best": 43.7,
+     "listings": 100
+    }
+   ]
+  },
+  {
+   "id": "merries_pants_l",
+   "label": "メリーズ パンツ L",
+   "listings": 106,
+   "best": {
+    "per_unit": 31.8,
+    "price": 5150,
+    "count": 162,
+    "seller": "アイテンプ 生活雑貨店",
+    "source": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/itemp-yh/i-co72.html",
+    "name": "メリーズ パンツ Lサイズ 162枚 パンツタイプ オムツ L9〜14kg  サラサラエアスルー 赤ちゃん 用品 プレゼント おしり お肌 パンツ 花王 67491"
+   },
+   "p10": 36.9,
+   "median": 47.3,
+   "usual_best": 31.8,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 31.7,
+     "listings": 103
+    },
+    {
+     "date": "2026-11-30",
+     "best": 31.8,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-01",
+     "best": 31.8,
+     "listings": 106
+    },
+    {
+     "date": "2026-12-02",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-03",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-04",
+     "best": 31.8,
+     "listings": 105
+    },
+    {
+     "date": "2026-12-05",
+     "best": 31.8,
+     "listings": 106
+    }
+   ]
+  },
+  {
+   "id": "moony_tape_l",
+   "label": "ムーニー テープ L",
+   "listings": 49,
+   "best": {
+    "per_unit": 35.3,
+    "price": 6780,
+    "count": 192,
+    "seller": "子供服専門ビファイブ BeFive",
+    "source": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/befive/4903111147571.html",
+    "name": "訳あり ムーニー マシュマロ肌ごこち モレ安心 Lサイズ 9kg-14kg 192枚入（48枚×4袋）テープタイプ 紙 オムツ おむつ お得 格安【北海道/沖縄/離島発送不可】"
+   },
+   "p10": 40.9,
+   "median": 52.7,
+   "usual_best": 35.3,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-11-30",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-01",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-02",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-03",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-04",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-05",
+     "best": 35.3,
+     "listings": 49
+    }
+   ]
+  },
+  {
+   "id": "moony_pants_m",
+   "label": "ムーニー パンツ M",
+   "listings": 93,
+   "best": {
+    "per_unit": 31.3,
+    "price": 4884,
+    "count": 156,
+    "seller": "LOHACO by アスクル",
+    "source": "yahoo",
+    "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/p648077/",
+    "name": "（セール）ムーニーマン おむつ パンツ ゆるうんちモレ安心 寝がえり〜はいはい M（5〜10kg）1セット（52枚×3パック）ユニ・チャーム"
+   },
+   "p10": 34.2,
+   "median": 43.0,
+   "usual_best": 31.3,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 31.3,
+     "listings": 90
+    },
+    {
+     "date": "2026-11-30",
+     "best": 31.3,
+     "listings": 82
+    },
+    {
+     "date": "2026-12-01",
+     "best": 31.3,
+     "listings": 88
+    },
+    {
+     "date": "2026-12-02",
+     "best": 31.3,
+     "listings": 81
+    },
+    {
+     "date": "2026-12-03",
+     "best": 31.3,
+     "listings": 81
+    },
+    {
+     "date": "2026-12-04",
+     "best": 31.3,
+     "listings": 87
+    },
+    {
+     "date": "2026-12-05",
+     "best": 31.3,
+     "listings": 93
+    }
+   ]
+  },
+  {
+   "id": "pampers_pants_l",
+   "label": "パンパース パンツ L",
+   "listings": 123,
+   "best": {
+    "per_unit": 37.6,
+    "price": 8580,
+    "count": 228,
+    "seller": "サンドラッグe-shop",
+    "source": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sundrugec/4987176334862x3.html",
+    "name": "P＆G パンパース さらさらケアパンツ メガジャンボ L（9-14kg） 76枚   【3個セット】"
+   },
+   "p10": 40.3,
+   "median": 50.0,
+   "usual_best": 37.6,
+   "history_days": 6,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 37.6,
+     "listings": 141
+    },
+    {
+     "date": "2026-11-30",
+     "best": 37.6,
+     "listings": 136
+    },
+    {
+     "date": "2026-12-01",
+     "best": 37.6,
+     "listings": 124
+    },
+    {
+     "date": "2026-12-02",
+     "best": 37.6,
+     "listings": 125
+    },
+    {
+     "date": "2026-12-03",
+     "best": 37.6,
+     "listings": 125
+    },
+    {
+     "date": "2026-12-04",
+     "best": 37.6,
+     "listings": 121
+    },
+    {
+     "date": "2026-12-05",
+     "best": 37.6,
+     "listings": 123
+    }
+   ]
+  }
+ ],
+ "notifications": [],
+ "line": {
+  "limit": 200,
+  "used": 0,
+  "followers_date": "20261204",
+  "followers_status": "ready",
+  "followers": 1,
+  "targeted_reaches": 1,
+  "blocks": 0
+ }
+}
