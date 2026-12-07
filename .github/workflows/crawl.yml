@@ -51,6 +51,8 @@ jobs:
       - name: 価格を取得してDBに保存
         env:
           YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
+          YAHOO_VC_SID: ${{ secrets.YAHOO_VC_SID }}              # バリューコマースの sid と pid。両方あると Yahoo! の商品URLが報酬の付くリンクになる
+          YAHOO_VC_PID: ${{ secrets.YAHOO_VC_PID }}
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}          # アプリIDとアクセスキーがなければ楽天は取得しない
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}

@@ -1,4 +1,11 @@
-"""Yahoo! Shopping Item Search API クライアント。"""
+"""Yahoo! Shopping Item Search API クライアント。
+
+環境変数:
+  YAHOO_APP_ID   アプリID（必須）
+  YAHOO_VC_SID   バリューコマースのサイトID（任意）
+  YAHOO_VC_PID   バリューコマースの広告ID（pid、任意）
+                 sid と pid が両方あると、返ってくる商品URLが報酬の付くリンクになる
+"""
 import os
 import time
 import requests
@@ -6,6 +13,18 @@ from parser import extract_count, is_excluded
 
 ENDPOINT = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
 APP_ID = os.environ.get("YAHOO_APP_ID", "")
+VC_SID = os.environ.get("YAHOO_VC_SID", "")
+VC_PID = os.environ.get("YAHOO_VC_PID", "")
+
+
+def _affiliate_params() -> dict:
+    """バリューコマースの sid と pid が両方あるときだけ、アフィリエイト用のパラメータを返す。"""
+    if not (VC_SID and VC_PID):
+        return {}
+    return {
+        "affiliate_type": "vc",
+        "affiliate_id": f"https://ck.jp.ap.valuecommerce.com/servlet/referral?sid={VC_SID}&pid={VC_PID}&vc_url=",
+    }
 
 
 def _error_message(resp) -> str:
@@ -38,6 +57,7 @@ def search(query: str) -> list[dict]:
             "results": PER_PAGE,
             "start": start,
             "sort": "-score",
+            **_affiliate_params(),
         }
         resp = requests.get(ENDPOINT, params=params, timeout=15)
         if resp.status_code != 200:
