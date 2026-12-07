@@ -42,7 +42,7 @@ def _get(path: str) -> dict:
 
 def build_message(candidates: list[dict]) -> str:
     """安くなった品目をまとめた1通の文を作る。安い割合が大きい順に並べる。"""
-    lines = ["🏷️ 今日、いつもより安いおむつがあります", ""]
+    lines = ["【広告】🏷️ 今日、いつもより安いおむつがあります", ""]
     for c in sorted(candidates, key=lambda c: -c["discount_pct"]):
         source = "楽天市場" if c["best"]["source"] == "rakuten" else "Yahoo!ショッピング"
         lines += [
@@ -53,6 +53,7 @@ def build_message(candidates: list[dict]) -> str:
         ]
     lines += [
         "※ 送料無料・ポイントを差し引いた1枚の値段です。値段は調べた時点のもので、売り切れや値上がりすることがあります。",
+        "※ 商品のリンクはアフィリエイトリンクです。リンクから買われると、お店から紹介料を受け取ります（商品の値段は変わりません）。",
         "お知らせが不要になったら、このアカウントをブロックすると止まります。",
         "",
         "しくみはこちら",

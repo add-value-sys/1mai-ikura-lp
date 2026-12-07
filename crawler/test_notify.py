@@ -35,6 +35,8 @@ text = notify.build_message(C)
 check("1通にまとまり、安い割合が大きい順", text.index("メリーズ") < text.index("グーン"))
 check("1枚の値段と割合が入る", "1枚 33.0円（いつもより約18%安い" in text)
 check("止め方の案内が入る", "ブロック" in text)
+check("最初の行に「広告」の表示が入る", text.splitlines()[0].startswith("【広告】"))
+check("アフィリエイトリンクである説明が入る", "アフィリエイトリンク" in text)
 check("友だち紹介のリンクが入る", notify.RECOMMEND_URL in text)
 check("LINE の上限 5000 文字以内", len(text) < 5000)
 
