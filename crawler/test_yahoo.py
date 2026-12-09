@@ -67,4 +67,18 @@ check("sid・pid あり：affiliate_id", calls[-1].get("affiliate_id"),
       "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=")
 check("sid・pid あり：返ってきたURLをそのまま使う", items[0]["url"], PAGE["hits"][0]["url"])
 
+# LOHACO のように API が包まずに返したURLは、こちらで包む
+LOHACO = "https://lohaco.yahoo.co.jp/store/h-lohaco/item/p648077/"
+PAGE["hits"].append({"name": "ムーニーマン パンツ M 52枚×3パック", "price": 4884, "url": LOHACO,
+                     "seller": {"name": "LOHACO by アスクル"}, "image": {"small": ""}})
+PAGE["totalResultsAvailable"] = 2
+items = yahoo_client.search("ムーニー パンツ M")
+check("sid・pid あり：LOHACO のURLを包む", items[1]["url"],
+      "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317"
+      "&vc_url=https%3A%2F%2Flohaco.yahoo.co.jp%2Fstore%2Fh-lohaco%2Fitem%2Fp648077%2F")
+
+yahoo_client.VC_SID, yahoo_client.VC_PID = "", ""
+items = yahoo_client.search("ムーニー パンツ M")
+check("sid・pid なし：LOHACO のURLはそのまま", items[1]["url"], LOHACO)
+
 sys.exit(1 if ng else 0)

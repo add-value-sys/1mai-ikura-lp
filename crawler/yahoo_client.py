@@ -8,6 +8,8 @@
 """
 import os
 import time
+from urllib.parse import quote
+
 import requests
 from parser import extract_count, is_excluded
 
@@ -25,6 +27,19 @@ def _affiliate_params() -> dict:
         "affiliate_type": "vc",
         "affiliate_id": f"https://ck.jp.ap.valuecommerce.com/servlet/referral?sid={VC_SID}&pid={VC_PID}&vc_url=",
     }
+
+
+VC_REFERRAL = "https://ck.jp.ap.valuecommerce.com/servlet/referral"
+
+
+def _affiliate_url(url: str) -> str:
+    """
+    API が報酬の付くリンクに変えなかったURL（LOHACO の lohaco.yahoo.co.jp など）を、
+    バリューコマースのリンクで包む。sid・pid がないときや、もう包まれているときはそのまま返す。
+    """
+    if not (VC_SID and VC_PID and url) or url.startswith(VC_REFERRAL):
+        return url
+    return f"{VC_REFERRAL}?sid={VC_SID}&pid={VC_PID}&vc_url={quote(url, safe='')}"
 
 
 def _error_message(resp) -> str:
@@ -83,7 +98,7 @@ def search(query: str) -> list[dict]:
                 "price": int(price),
                 "count": count,
                 "per_unit": round(int(price) / count, 2),
-                "url": item.get("url", ""),
+                "url": _affiliate_url(item.get("url", "")),
                 "seller": item.get("seller", {}).get("name", ""),
                 "image": item.get("image", {}).get("small", ""),
                 "source": "yahoo",
