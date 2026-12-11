@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>気になるおむつを選ぶ｜1枚いくら</title>
+<!-- LINE の中（LIFF）で開く、お知らせを受け取るおむつの選択画面。検索に出さず、サイトマップにも入れない。
+     LIFF_ID と API_URL は worker/README.md の手順で作った値にする -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+  main { padding-block: 8px 120px; display: grid; gap: 20px; }
+  #form { display: grid; gap: 14px; }
+  h1 { font-size: 1.45rem; }
+  .lead { color: var(--muted); font-size: .95rem; }
+  .all { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 2px solid var(--rule); border-radius: 14px; background: var(--surface); font-weight: 700; cursor: pointer; }
+  .all:has(input:checked) { border-color: var(--good); }
+  .brand { border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); padding: 14px 16px 16px; }
+  .brand h2 { font-size: 1.1rem; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 4.5em 1fr; align-items: center; gap: 8px; margin-top: 6px; }
+  .row .t { color: var(--muted); font-size: .9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; }
+  .chip span { display: inline-grid; place-items: center; min-width: 64px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); font-weight: 500; }
+  .chip input:checked + span { background: var(--tag); color: var(--tag-ink); border-color: var(--tag); font-weight: 700; }
+  .chip input:focus-visible + span { outline: 3px solid var(--good); outline-offset: 2px; }
+  fieldset:disabled { opacity: .45; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .bar { position: fixed; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--rule); padding: 12px max(16px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)); }
+  .bar .wrap { display: flex; gap: 12px; align-items: center; }
+  .bar .msg { flex: 1; font-size: .9rem; color: var(--muted); }
+  .bar button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--good); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .bar button:disabled { opacity: .5; }
+  .note { font-size: .85rem; color: var(--muted); }
+  .error { padding: 14px 16px; border-radius: 12px; background: #fdecea; color: #8a1c12; }
+</style>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <h1>気になるおむつを選ぶ</h1>
+    <p class="lead">選んだおむつが、いつもより安くなった日だけLINEでお知らせします。あとから何度でも変えられます。</p>
+  </div>
+
+  <p class="error" id="error" hidden></p>
+
+  <form id="form" hidden>
+    <label class="all"><input type="checkbox" id="all"> すべてのおむつのお知らせを受け取る</label>
+    <fieldset id="brands"></fieldset>
+    <p class="note">お知らせは、1日1通までです。選んだおむつがどれも安くない日は届きません。<br>
+      LINEのユーザーIDと選んだおむつを保存します（<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
+  </form>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <span class="msg" id="msg" aria-live="polite"></span>
+    <button type="button" id="save">保存する</button>
+  </div>
+</div>
+
+<script>
+  const LIFF_ID = "REPLACE_WITH_LIFF_ID";                       // LINE ログインチャネルで作った LIFF アプリの ID
+  const API_URL = "https://1mai-ikura-prefs.REPLACE.workers.dev"; // worker/ をデプロイした URL
+  const STATUS_URL = "https://raw.githubusercontent.com/add-value-sys/1mai-ikura-lp/status/status.json";
+  const BRANDS = ["パンパース", "メリーズ", "ムーニー", "グーン"];
+  const SIZE_ORDER = ["新生児", "S", "M", "L", "ビッグ"];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let token = "";
+
+  function fail(text) {
+    $("error").textContent = text;
+    $("error").hidden = false;
+    $("form").hidden = $("bar").hidden = true;
+  }
+
+  // status.json の品目（"パンパース テープ 新生児" など）を、ブランド › テープ/パンツ › サイズ に並べる
+  function render(items) {
+    const html = BRANDS.map((b) => {
+      const rows = ["テープ", "パンツ"].map((t) => {
+        const list = items.filter((i) => i.label.startsWith(`${b} ${t} `))
+          .map((i) => ({ id: i.id, size: i.label.split(" ")[2] }))
+          .sort((x, y) => SIZE_ORDER.indexOf(x.size) - SIZE_ORDER.indexOf(y.size));
+        if (!list.length) return "";
+        return `<div class="row"><span class="t">${t}</span><div class="chips">` +
+          list.map((i) => `<label class="chip"><input type="checkbox" name="item" value="${esc(i.id)}" aria-label="${esc(`${b} ${t} ${i.size}`)}"><span>${esc(i.size)}</span></label>`).join("") +
+          `</div></div>`;
+      }).join("");
+      return rows ? `<section class="brand"><h2>${esc(b)}</h2>${rows}</section>` : "";
+    }).join("");
+    $("brands").innerHTML = html;
+  }
+
+  function apply(chosen) {
+    const all = chosen === "all";
+    $("all").checked = all;
+    $("brands").disabled = all;
+    document.querySelectorAll('input[name="item"]').forEach((el) => { el.checked = !all && chosen.includes(el.value); });
+  }
+
+  function current() {
+    if ($("all").checked) return "all";
+    return [...document.querySelectorAll('input[name="item"]:checked')].map((el) => el.value);
+  }
+
+  async function api(method, body) {
+    const resp = await fetch(`${API_URL}/prefs`, {
+      method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (resp.status === 401) throw new Error("auth");
+    if (!resp.ok) throw new Error(String(resp.status));
+    return resp.json();
+  }
+
+  async function start() {
+    if (LIFF_ID.startsWith("REPLACE")) return fail("準備中です。もうしばらくお待ちください。");
+    try {
+      await liff.init({ liffId: LIFF_ID });
+    } catch (e) {
+      return fail("LINEの中で開いてください。メニューの「おむつを選ぶ」から開けます。");
+    }
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    token = liff.getIDToken();
+    try {
+      const [status, mine] = await Promise.all([
+        fetch(STATUS_URL, { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject(r.status)),
+        api("GET"),
+      ]);
+      render(status.items || []);
+      apply(mine.items);
+      $("form").hidden = $("bar").hidden = false;
+    } catch (e) {
+      fail(e.message === "auth" ? "ログインの期限が切れました。画面を閉じて、もう一度開いてください。"
+                                : "読み込めませんでした。時間をおいて、もう一度開いてください。");
+    }
+  }
+
+  $("all").addEventListener("change", () => { $("brands").disabled = $("all").checked; $("msg").textContent = ""; });
+  $("brands").addEventListener("change", () => { $("msg").textContent = ""; });
+
+  $("save").addEventListener("click", async () => {
+    const items = current();
+    if (Array.isArray(items) && !items.length) {
+      $("msg").textContent = "1つ以上選ぶか、「すべてのおむつ」にしてください。";
+      return;
+    }
+    $("save").disabled = true;
+    $("msg").textContent = "保存しています…";
+    try {
+      await api("PUT", { items });
+      $("msg").textContent = items === "all" ? "保存しました。すべてのおむつをお知らせします。"
+                                             : `保存しました。${items.length}品目をお知らせします。`;
+      setTimeout(() => { if (liff.isInClient()) liff.closeWindow(); }, 1500);
+    } catch (e) {
+      $("msg").textContent = e.message === "auth" ? "期限が切れました。もう一度開いてください。" : "保存できませんでした。もう一度お試しください。";
+    } finally {
+      $("save").disabled = false;
+    }
+  });
+
+  start();
+</script>
+</body>
+</html>

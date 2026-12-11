@@ -57,6 +57,8 @@ jobs:
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          PREFS_API_URL: ${{ secrets.PREFS_API_URL }}            # 気になるおむつの登録（worker/）。なければ友だち全員に送る
+          PREFS_API_TOKEN: ${{ secrets.PREFS_API_TOKEN }}
           FORCE_CRAWL: ${{ github.event_name == 'workflow_dispatch' }}
         run: python main.py
 

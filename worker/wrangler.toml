@@ -1,0 +1,12 @@
+# 「1枚いくら」の気になるおむつの登録。くわしくは README.md
+name = "1mai-ikura-prefs"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://add-value-sys.github.io"
+
+# KV の id は `npx wrangler kv namespace create PREFS` で出た値に書き換える
+[[kv_namespaces]]
+binding = "PREFS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

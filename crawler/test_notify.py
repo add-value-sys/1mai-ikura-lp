@@ -87,5 +87,42 @@ check("残りが足りない日は送らない", notify.notify("2026-12-20", C, 
 notify.MODE = "off"
 check("off は何もしない", notify.notify("2026-12-21", C, False, set()) is None)
 
+# 気になるおむつの登録：選んだ品目が安くなった人にだけ、まとめて送る
+USERS = [{"user": "U_all", "items": "all"},
+         {"user": "U_goon", "items": ["goon_pants_m", "moony_tape_l"]},
+         {"user": "U_goon2", "items": ["goon_pants_m"]},
+         {"user": "U_none", "items": ["pampers_tape_nb"]},
+         {"user": "U_empty", "items": []}]
+groups = notify.plan(C, USERS)
+by_user = {u: [c["item"]["id"] for c in chosen] for chosen, ids in groups for u in ids}
+check("「全部」の人には安くなった品目を全部", sorted(by_user["U_all"]) == ["goon_pants_m", "merries_pants_l"])
+check("選んだ品目だけを送る", by_user["U_goon"] == ["goon_pants_m"])
+check("同じ品目の人は1つにまとめる", len(groups) == 2 and sorted(next(ids for ch, ids in groups if len(ch) == 1)) == ["U_goon", "U_goon2"])
+check("選んだ品目が安くない人・何も選んでいない人には送らない", "U_none" not in by_user and "U_empty" not in by_user)
+
+sent_multi = []
+notify.multicast = lambda text, ids: sent_multi.append((text, list(ids)))
+notify.fetch_subscriptions = lambda: USERS
+notify.quota_status = lambda today: {"limit": 200, "used": 0, "recipients": 999}
+notify.MODE = "send"
+before = len(sent_texts)
+r = notify.notify("2026-12-22", C, False, set())
+check("登録があるときは broadcast を使わない", len(sent_texts) == before)
+check("組み合わせごとに1回ずつ送る", len(sent_multi) == 2)
+check("人数は送った相手の数", r and r["recipients"] == 3 and r["item_ids"] == ["goon_pants_m", "merries_pants_l"])
+goon_text = next(t for t, ids in sent_multi if "U_goon" in ids)
+check("グーンだけ選んだ人の文にメリーズは入らない", "グーン" in goon_text and "メリーズ" not in goon_text)
+notify.quota_status = lambda today: {"limit": 200, "used": 179, "recipients": 1}
+sent_multi.clear()
+check("残り通数は送る相手の人数で判断する（友だちの数ではなく）",
+      notify.notify("2026-12-23", C, False, set()) is None and not sent_multi)
+notify.fetch_subscriptions = lambda: [{"user": "U_none", "items": ["pampers_tape_nb"]}]
+notify.quota_status = lambda today: {"limit": 200, "used": 0, "recipients": 1}
+check("知らせる相手がいなければ送らない", notify.notify("2026-12-24", C, False, set()) is None and not sent_multi)
+notify.MODE = "dry"
+notify.fetch_subscriptions = lambda: USERS
+r = notify.notify("2026-12-25", C, False, set())
+check("dry は送らずに人数を返す", r and r["mode"] == "dry" and r["recipients"] == 3 and not sent_multi)
+
 print(f"\nNG: {ng}件")
 sys.exit(1 if ng else 0)

@@ -11,16 +11,28 @@ f = lambda p, s: ImageFont.truetype(p, s)
 ADD_URL = "https://line.me/R/ti/p/@667eogtp"
 
 
-def richmenu():
+RICHMENUS = {
+    # 最初のメニュー
+    "richmenu.png": [
+        ("しくみを見る", "1枚いくら？の計算", tag, tagink),
+        ("お知らせの見本", "どんな通知が届く？", "#ffffff", ink),
+        ("友だちに教える", "LINEで紹介する", good, "#ffffff"),
+    ],
+    # 気になるおむつの登録を始めたあとのメニュー（真ん中を LIFF の選択画面へ）
+    "richmenu_choose.png": [
+        ("しくみを見る", "1枚いくら？の計算", tag, tagink),
+        ("おむつを選ぶ", "気になるものだけ通知", "#ffffff", ink),
+        ("友だちに教える", "LINEで紹介する", good, "#ffffff"),
+    ],
+}
+
+
+def richmenu(filename="richmenu.png"):
     # LINE のリッチメニュー（小）: 2500×843 を3分割
     W, H = 2500, 843
     img = Image.new("RGB", (W, H), paper)
     d = ImageDraw.Draw(img)
-    cols = [
-        ("しくみを見る", "1枚いくら？の計算", tag, tagink),
-        ("お知らせの見本", "どんな通知が届く？", "#ffffff", ink),
-        ("友だちに教える", "LINEで紹介する", good, "#ffffff"),
-    ]
+    cols = RICHMENUS[filename]
     w = W / 3
     for i, (title, sub, bg, fg) in enumerate(cols):
         x0, x1 = int(i * w), int((i + 1) * w)
@@ -31,7 +43,7 @@ def richmenu():
         d.text((cx, H * 0.42), title, font=f(B, 100), fill=fg, anchor="mm")
         d.text((cx, H * 0.66), sub, font=f(R, 64), fill=fg, anchor="mm")
     d.rectangle([0, 0, W, 14], fill=tag)
-    img.save(os.path.join(HERE, "richmenu.png"), optimize=True)
+    img.save(os.path.join(HERE, filename), optimize=True)
 
 
 def qr():
@@ -56,5 +68,6 @@ def qr():
 
 
 if __name__ == "__main__":
-    richmenu()
+    for name in RICHMENUS:
+        richmenu(name)
     qr()
