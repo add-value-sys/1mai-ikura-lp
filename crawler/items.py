@@ -1,71 +1,29 @@
 # 追跡する商品のマスタ定義
 # brand/type/size: 商品名がこれに合わないものは除外（他ブランド・別サイズ・テープとパンツの混入防止）
+#   size は parser._sizes の書き方（新生児は "NB"）。検索の言葉は SIZE_WORDS で日本語にする
 # count_min/count_max: 商品名から抽出した枚数がこの範囲外なら除外
-ITEMS = [
-    {
-        "id": "goon_pants_m",
-        "label": "グーン パンツ M",
-        "brand": "グーン",
-        "type": "パンツ",
-        "size": "M",
-        "query_yahoo": "グーン パンツ M",
-        "query_rakuten": "グーン パンツ M",
-        "count_min": 40,
-        "count_max": 300,
-    },
-    {
-        "id": "pampers_pants_big",
-        "label": "パンパース パンツ ビッグ",
-        "brand": "パンパース",
-        "type": "パンツ",
-        "size": "ビッグ",
-        "query_yahoo": "パンパース パンツ ビッグ",
-        "query_rakuten": "パンパース パンツ ビッグ",
-        "count_min": 30,
-        "count_max": 200,
-    },
-    {
-        "id": "merries_pants_l",
-        "label": "メリーズ パンツ L",
-        "brand": "メリーズ",
-        "type": "パンツ",
-        "size": "L",
-        "query_yahoo": "メリーズ パンツ L",
-        "query_rakuten": "メリーズ パンツ L",
-        "count_min": 40,
-        "count_max": 280,
-    },
-    {
-        "id": "moony_tape_l",
-        "label": "ムーニー テープ L",
-        "brand": "ムーニー",
-        "type": "テープ",
-        "size": "L",
-        "query_yahoo": "ムーニー テープ L",
-        "query_rakuten": "ムーニー テープ L",
-        "count_min": 40,
-        "count_max": 280,
-    },
-    {
-        "id": "moony_pants_m",
-        "label": "ムーニー パンツ M",
-        "brand": "ムーニー",
-        "type": "パンツ",
-        "size": "M",
-        "query_yahoo": "ムーニー パンツ M",
-        "query_rakuten": "ムーニー パンツ M",
-        "count_min": 40,
-        "count_max": 280,
-    },
-    {
-        "id": "pampers_pants_l",
-        "label": "パンパース パンツ L",
-        "brand": "パンパース",
-        "type": "パンツ",
-        "size": "L",
-        "query_yahoo": "パンパース パンツ L",
-        "query_rakuten": "パンパース パンツ L",
-        "count_min": 40,
-        "count_max": 280,
-    },
-]
+# id は値段の履歴のキーなので、一度決めたら変えない（最初の6品目の id もそのまま）
+#
+# 2026-12-11 に 6品目 → 25品目に増やした：4ブランド × テープ（新生児・S・M）とパンツ（M・L・ビッグ）、
+# ＋ もとからある ムーニー テープ L。増やす前に Yahoo!ショッピングで1品目あたり50件以上の出品が合うことを確かめた
+
+BRANDS = [("pampers", "パンパース"), ("merries", "メリーズ"), ("moony", "ムーニー"), ("goon", "グーン")]
+SIZE_WORDS = {"NB": "新生児", "S": "S", "M": "M", "L": "L", "ビッグ": "ビッグ"}
+SIZE_IDS = {"NB": "nb", "S": "s", "M": "m", "L": "l", "ビッグ": "big"}
+# 1セットの枚数の範囲（小さいサイズほど1パックの枚数が多い）
+COUNT_RANGE = {"NB": (50, 400), "S": (40, 400), "M": (40, 350), "L": (40, 280), "ビッグ": (30, 200)}
+# 最初の6品目の枚数の範囲は、履歴と比べられるようにそのまま
+KEEP_RANGE = {"goon_pants_m": (40, 300), "moony_pants_m": (40, 280)}
+TYPES = [("tape", "テープ", ["NB", "S", "M"]), ("pants", "パンツ", ["M", "L", "ビッグ"])]
+
+
+def _item(brand_id, brand, type_id, type_, size):
+    item_id = f"{brand_id}_{type_id}_{SIZE_IDS[size]}"
+    words = f"{brand} {type_} {SIZE_WORDS[size]}"
+    lo, hi = KEEP_RANGE.get(item_id, COUNT_RANGE[size])
+    return {"id": item_id, "label": words, "brand": brand, "type": type_, "size": size,
+            "query_yahoo": words, "query_rakuten": words, "count_min": lo, "count_max": hi}
+
+
+ITEMS = [_item(bid, b, tid, t, s) for bid, b in BRANDS for tid, t, sizes in TYPES for s in sizes]
+ITEMS.append(_item("moony", "ムーニー", "tape", "テープ", "L"))

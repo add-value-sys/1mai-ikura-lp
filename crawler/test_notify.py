@@ -40,6 +40,17 @@ check("アフィリエイトリンクである説明が入る", "アフィリエ
 check("友だち紹介のリンクが入る", notify.RECOMMEND_URL in text)
 check("LINE の上限 5000 文字以内", len(text) < 5000)
 
+# 25品目が一度に安くなっても、1通に載せるのは MAX_ITEMS 品目まで。残りは値段のページへ
+URL = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=" + "x" * 150
+MANY = [cand(f"item{i}", f"品目{i}", 30.0, 10 + i) for i in range(25)]
+for c in MANY:
+    c["best"]["url"] = URL
+many = notify.build_message(MANY)
+check("品目が多い日も LINE の上限 5000 文字以内", len(many) < 5000)
+check("載せるのは安い割合が大きい順に MAX_ITEMS 品目", many.count("■ ") == notify.MAX_ITEMS and "■ 品目24" in many)
+check("残りの数と値段のページを案内する", f"ほかに{25 - notify.MAX_ITEMS}品目" in many and notify.PRICES_URL in many)
+check("少ない日は案内を出さない", "ほかに" not in text)
+
 # 残り通数の判断
 notify.QUOTA_RESERVE = 20
 check("足りるなら送る", notify.can_send({"limit": 200, "used": 100, "recipients": 50})[0])

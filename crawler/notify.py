@@ -20,6 +20,9 @@ LINE_API = "https://api.line.me/v2/bot"
 LP_URL = "https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=line&utm_medium=alert"
 # 友だちに「1枚いくら」を紹介する画面（LINE の公式の紹介リンク）
 RECOMMEND_URL = "https://line.me/R/nv/recommendOA/@667eogtp"
+PRICES_URL = "https://add-value-sys.github.io/1mai-ikura-lp/prices.html?utm_source=line&utm_medium=alert"
+# 1通に載せる品目の数。品目が多い日でも LINE の上限（5000文字）を超えないように、残りは値段のページへ案内する
+MAX_ITEMS = 8
 
 MODE = os.environ.get("NOTIFY_MODE", "dry").lower()
 # ほかの用途（手動のお知らせなど）のために残しておく通数
@@ -43,7 +46,8 @@ def _get(path: str) -> dict:
 def build_message(candidates: list[dict]) -> str:
     """安くなった品目をまとめた1通の文を作る。安い割合が大きい順に並べる。"""
     lines = ["【広告】🏷️ 今日、いつもより安いおむつがあります", ""]
-    for c in sorted(candidates, key=lambda c: -c["discount_pct"]):
+    ordered = sorted(candidates, key=lambda c: -c["discount_pct"])
+    for c in ordered[:MAX_ITEMS]:
         source = "楽天市場" if c["best"]["source"] == "rakuten" else "Yahoo!ショッピング"
         lines += [
             f"■ {c['item']['label']}",
@@ -51,6 +55,8 @@ def build_message(candidates: list[dict]) -> str:
             c["best"]["url"],
             "",
         ]
+    if len(ordered) > MAX_ITEMS:
+        lines += [f"ほかに{len(ordered) - MAX_ITEMS}品目が安くなっています。今日の値段はこちら", PRICES_URL, ""]
     lines += [
         "※ 送料無料・ポイントを差し引いた1枚の値段です。値段は調べた時点のもので、売り切れや値上がりすることがあります。",
         "※ 商品のリンクはアフィリエイトリンクです。リンクから買われると、お店から紹介料を受け取ります（商品の値段は変わりません）。",
