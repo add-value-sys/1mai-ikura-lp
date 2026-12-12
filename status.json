@@ -1,0 +1,1143 @@
+{
+ "generated_at": "2026-12-12T23:40:54+09:00",
+ "latest_date": "2026-12-12",
+ "settings": {
+  "notify_mode": "send",
+  "notify_threshold_pct": 10,
+  "min_history_days": 7,
+  "repeat_days": 7,
+  "quota_reserve": 20
+ },
+ "items": [
+  {
+   "id": "pampers_tape_nb",
+   "label": "パンパース テープ 新生児",
+   "listings": 184,
+   "best": {
+    "per_unit": 19.7,
+    "price": 1380,
+    "count": 70,
+    "seller": "雑貨屋",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fzaccaya%2F4987176334886.html",
+    "name": "【数量限定】Ｐ＆Ｇ　パンパースさらさらケア テープ 新生児７０枚"
+   },
+   "p10": 29.2,
+   "median": 34.4,
+   "usual_best": 19.7,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 19.7,
+     "listings": 185
+    },
+    {
+     "date": "2026-12-12",
+     "best": 19.7,
+     "listings": 184
+    }
+   ]
+  },
+  {
+   "id": "pampers_tape_s",
+   "label": "パンパース テープ S",
+   "listings": 69,
+   "best": {
+    "per_unit": 19.7,
+    "price": 1380,
+    "count": 70,
+    "seller": "雑貨屋",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fzaccaya%2F4987176334992.html",
+    "name": "【数量限定】Ｐ＆Ｇ　パンパース さらさらケア テープ Sサイズ７０枚"
+   },
+   "p10": 30.1,
+   "median": 34.7,
+   "usual_best": 19.7,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 19.7,
+     "listings": 70
+    },
+    {
+     "date": "2026-12-12",
+     "best": 19.7,
+     "listings": 69
+    }
+   ]
+  },
+  {
+   "id": "pampers_tape_m",
+   "label": "パンパース テープ M",
+   "listings": 82,
+   "best": {
+    "per_unit": 26.5,
+    "price": 1380,
+    "count": 52,
+    "seller": "雑貨屋",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fzaccaya%2F4987176203328.html",
+    "name": "【数量限定】Ｐ＆Ｇ　パンパース さらさらケア テープ Ｍサイズ５２枚"
+   },
+   "p10": 38.4,
+   "median": 44.0,
+   "usual_best": 26.5,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 26.5,
+     "listings": 82
+    },
+    {
+     "date": "2026-12-12",
+     "best": 26.5,
+     "listings": 82
+    }
+   ]
+  },
+  {
+   "id": "pampers_pants_m",
+   "label": "パンパース パンツ M",
+   "listings": 135,
+   "best": {
+    "per_unit": 32.5,
+    "price": 8580,
+    "count": 264,
+    "seller": "サンドラッグe-shop",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsundrugec%2F4987176334848x3.html",
+    "name": "P＆G パンパース さらさらケアパンツ メガジャンボ Mはいはい（5-10kg） 88枚   【3個セット】"
+   },
+   "p10": 34.8,
+   "median": 41.0,
+   "usual_best": 26.5,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 26.5,
+     "listings": 139
+    },
+    {
+     "date": "2026-12-12",
+     "best": 32.5,
+     "listings": 135
+    }
+   ]
+  },
+  {
+   "id": "pampers_pants_l",
+   "label": "パンパース パンツ L",
+   "listings": 126,
+   "best": {
+    "per_unit": 37.6,
+    "price": 8580,
+    "count": 228,
+    "seller": "サンドラッグe-shop",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsundrugec%2F4987176334862x3.html",
+    "name": "P＆G パンパース さらさらケアパンツ メガジャンボ L（9-14kg） 76枚   【3個セット】"
+   },
+   "p10": 42.2,
+   "median": 50.0,
+   "usual_best": 37.6,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 37.6,
+     "listings": 141
+    },
+    {
+     "date": "2026-11-30",
+     "best": 37.6,
+     "listings": 136
+    },
+    {
+     "date": "2026-12-01",
+     "best": 37.6,
+     "listings": 124
+    },
+    {
+     "date": "2026-12-02",
+     "best": 37.6,
+     "listings": 125
+    },
+    {
+     "date": "2026-12-03",
+     "best": 37.6,
+     "listings": 125
+    },
+    {
+     "date": "2026-12-04",
+     "best": 37.6,
+     "listings": 121
+    },
+    {
+     "date": "2026-12-05",
+     "best": 37.6,
+     "listings": 123
+    },
+    {
+     "date": "2026-12-06",
+     "best": 37.6,
+     "listings": 124
+    },
+    {
+     "date": "2026-12-07",
+     "best": 37.6,
+     "listings": 125
+    },
+    {
+     "date": "2026-12-08",
+     "best": 37.6,
+     "listings": 127
+    },
+    {
+     "date": "2026-12-09",
+     "best": 37.6,
+     "listings": 126
+    },
+    {
+     "date": "2026-12-10",
+     "best": 31.4,
+     "listings": 129
+    },
+    {
+     "date": "2026-12-11",
+     "best": 37.6,
+     "listings": 128
+    },
+    {
+     "date": "2026-12-12",
+     "best": 37.6,
+     "listings": 126
+    }
+   ]
+  },
+  {
+   "id": "pampers_pants_big",
+   "label": "パンパース パンツ ビッグ",
+   "listings": 95,
+   "best": {
+    "per_unit": 43.7,
+    "price": 2796,
+    "count": 64,
+    "seller": "Le futur",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flefutur%2Fdfhrt5445.html",
+    "name": "【パンツ ビッグサイズ】パンパース さらさらケア （12-22kg） 64枚 [オムツ]"
+   },
+   "p10": 47.5,
+   "median": 57.8,
+   "usual_best": 43.7,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 43.7,
+     "listings": 96
+    },
+    {
+     "date": "2026-11-30",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-01",
+     "best": 36.3,
+     "listings": 105
+    },
+    {
+     "date": "2026-12-02",
+     "best": 36.3,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-03",
+     "best": 36.3,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-04",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-05",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-06",
+     "best": 43.7,
+     "listings": 98
+    },
+    {
+     "date": "2026-12-07",
+     "best": 43.7,
+     "listings": 95
+    },
+    {
+     "date": "2026-12-08",
+     "best": 43.7,
+     "listings": 98
+    },
+    {
+     "date": "2026-12-09",
+     "best": 43.7,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-10",
+     "best": 43.7,
+     "listings": 99
+    },
+    {
+     "date": "2026-12-11",
+     "best": 43.7,
+     "listings": 99
+    },
+    {
+     "date": "2026-12-12",
+     "best": 43.7,
+     "listings": 95
+    }
+   ]
+  },
+  {
+   "id": "merries_tape_nb",
+   "label": "メリーズ テープ 新生児",
+   "listings": 151,
+   "best": {
+    "per_unit": 16.7,
+    "price": 6000,
+    "count": 360,
+    "seller": "小物屋さん",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkomonostore%2Fmerries-nn.html",
+    "name": "【 出産祝い ・ のし作成  】 メリーズ　さらさらエアスルー テープ 新生児 360枚 (90枚×4)"
+   },
+   "p10": 25.1,
+   "median": 32.0,
+   "usual_best": 16.7,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 16.7,
+     "listings": 151
+    },
+    {
+     "date": "2026-12-12",
+     "best": 16.7,
+     "listings": 151
+    }
+   ]
+  },
+  {
+   "id": "merries_tape_s",
+   "label": "メリーズ テープ S",
+   "listings": 72,
+   "best": {
+    "per_unit": 24.1,
+    "price": 1780,
+    "count": 74,
+    "seller": "Vドラッグヤフー店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fv-drug%2F0270030-4901301437730-1.html",
+    "name": "花王 メリーズ エアスルーテープ Ｓサイズ ７４枚入り４〜８ｋｇ/ベビー 赤ちゃん おむつ オムツ"
+   },
+   "p10": 28.9,
+   "median": 33.6,
+   "usual_best": 24.1,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 24.1,
+     "listings": 71
+    },
+    {
+     "date": "2026-12-12",
+     "best": 24.1,
+     "listings": 72
+    }
+   ]
+  },
+  {
+   "id": "merries_tape_m",
+   "label": "メリーズ テープ M",
+   "listings": 78,
+   "best": {
+    "per_unit": 28.7,
+    "price": 1780,
+    "count": 62,
+    "seller": "Vドラッグヤフー店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fv-drug%2F0270030-4901301437747-1.html",
+    "name": "花王 メリーズ エアスルーテープ Ｍサイズ ６２枚入り６〜１１ｋｇ/ベビー 赤ちゃん おむつ オムツ"
+   },
+   "p10": 33.5,
+   "median": 39.1,
+   "usual_best": 28.7,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 28.7,
+     "listings": 76
+    },
+    {
+     "date": "2026-12-12",
+     "best": 28.7,
+     "listings": 78
+    }
+   ]
+  },
+  {
+   "id": "merries_pants_m",
+   "label": "メリーズ パンツ M",
+   "listings": 114,
+   "best": {
+    "per_unit": 27.7,
+    "price": 5150,
+    "count": 186,
+    "seller": "アイテンプ 生活雑貨店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fitemp-yh%2Fico2646.html",
+    "name": "メリーズ パンツ Mサイズ 186枚 パンツタイプ おむつ M 6〜11kg サラサラエアスルー 赤ちゃん 用品 プレゼント 肌 まとめ買い 花王 67490"
+   },
+   "p10": 33.1,
+   "median": 39.5,
+   "usual_best": 27.7,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 27.7,
+     "listings": 113
+    },
+    {
+     "date": "2026-12-12",
+     "best": 27.7,
+     "listings": 114
+    }
+   ]
+  },
+  {
+   "id": "merries_pants_l",
+   "label": "メリーズ パンツ L",
+   "listings": 100,
+   "best": {
+    "per_unit": 31.8,
+    "price": 5150,
+    "count": 162,
+    "seller": "アイテンプ 生活雑貨店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fitemp-yh%2Fi-co72.html",
+    "name": "メリーズ パンツ Lサイズ 162枚 パンツタイプ オムツ L9〜14kg  サラサラエアスルー 赤ちゃん 用品 プレゼント おしり お肌 パンツ 花王 67491"
+   },
+   "p10": 36.9,
+   "median": 46.4,
+   "usual_best": 31.8,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 31.7,
+     "listings": 103
+    },
+    {
+     "date": "2026-11-30",
+     "best": 31.8,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-01",
+     "best": 31.8,
+     "listings": 106
+    },
+    {
+     "date": "2026-12-02",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-03",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-04",
+     "best": 31.8,
+     "listings": 105
+    },
+    {
+     "date": "2026-12-05",
+     "best": 31.8,
+     "listings": 106
+    },
+    {
+     "date": "2026-12-06",
+     "best": 31.8,
+     "listings": 108
+    },
+    {
+     "date": "2026-12-07",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-08",
+     "best": 31.8,
+     "listings": 104
+    },
+    {
+     "date": "2026-12-09",
+     "best": 31.8,
+     "listings": 105
+    },
+    {
+     "date": "2026-12-10",
+     "best": 31.8,
+     "listings": 100
+    },
+    {
+     "date": "2026-12-11",
+     "best": 31.8,
+     "listings": 98
+    },
+    {
+     "date": "2026-12-12",
+     "best": 31.8,
+     "listings": 100
+    }
+   ]
+  },
+  {
+   "id": "merries_pants_big",
+   "label": "メリーズ パンツ ビッグ",
+   "listings": 145,
+   "best": {
+    "per_unit": 37.3,
+    "price": 5150,
+    "count": 138,
+    "seller": "アイテンプ 生活雑貨店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fitemp-yh%2Fi-co73.html",
+    "name": "メリーズ パンツ ビッグ 138枚 パンツタイプ オムツ 12〜22kg XL サラサラエアスルー おしり パンツ 花王 大容量 まとめ買い 67492"
+   },
+   "p10": 47.9,
+   "median": 57.9,
+   "usual_best": 37.3,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 37.3,
+     "listings": 144
+    },
+    {
+     "date": "2026-12-12",
+     "best": 37.3,
+     "listings": 145
+    }
+   ]
+  },
+  {
+   "id": "moony_tape_nb",
+   "label": "ムーニー テープ 新生児",
+   "listings": 192,
+   "best": {
+    "per_unit": 15.5,
+    "price": 1397,
+    "count": 90,
+    "seller": "SCB",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fscbmitsuokun1972%2F4903111243501.html",
+    "name": "【SCB※】【y】 ムーニー エアフィット テープタイプ 新生児用 お誕生〜5000g (90枚入) 紙おむつ テープタイプ"
+   },
+   "p10": 25.9,
+   "median": 34.0,
+   "usual_best": 15.5,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 15.5,
+     "listings": 192
+    },
+    {
+     "date": "2026-12-12",
+     "best": 15.5,
+     "listings": 192
+    }
+   ]
+  },
+  {
+   "id": "moony_tape_s",
+   "label": "ムーニー テープ S",
+   "listings": 66,
+   "best": {
+    "per_unit": 25.3,
+    "price": 7084,
+    "count": 280,
+    "seller": "ユニ・チャームダイレクトショップ",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Funicharm-yp%2F100642.html",
+    "name": "moony テープ ムーニー マシュマロ肌ごこち モレ安心S オムツS オムツ 生後3ヵ月〜1歳頃 ムーニー S 70枚×4袋 4kg〜8kg ユニ・チャーム公式 ポイント利用"
+   },
+   "p10": 27.7,
+   "median": 37.6,
+   "usual_best": 25.3,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 25.3,
+     "listings": 66
+    },
+    {
+     "date": "2026-12-12",
+     "best": 25.3,
+     "listings": 66
+    }
+   ]
+  },
+  {
+   "id": "moony_tape_m",
+   "label": "ムーニー テープ M",
+   "listings": 72,
+   "best": {
+    "per_unit": 32.6,
+    "price": 1759,
+    "count": 54,
+    "seller": "トイザらス・ベビーザらスヤフー店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftoysrus-babierus%2F740402600.html",
+    "name": "【テープ Mサイズ】ムーニー マシュマロ肌ごこち モレ安心 Mサイズ オムツ 6〜11kg 54枚 おむつ"
+   },
+   "p10": 38.5,
+   "median": 45.9,
+   "usual_best": 32.6,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 32.6,
+     "listings": 73
+    },
+    {
+     "date": "2026-12-12",
+     "best": 32.6,
+     "listings": 72
+    }
+   ]
+  },
+  {
+   "id": "moony_pants_m",
+   "label": "ムーニー パンツ M",
+   "listings": 81,
+   "best": {
+    "per_unit": 31.3,
+    "price": 4884,
+    "count": 156,
+    "seller": "LOHACO by アスクル",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Flohaco.yahoo.co.jp%2Fstore%2Fh-lohaco%2Fitem%2Fp648077%2F",
+    "name": "（セール）ムーニーマン おむつ パンツ ゆるうんちモレ安心 寝がえり〜はいはい M（5〜10kg）1セット（52枚×3パック）ユニ・チャーム"
+   },
+   "p10": 34.1,
+   "median": 41.9,
+   "usual_best": 31.3,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 31.3,
+     "listings": 90
+    },
+    {
+     "date": "2026-11-30",
+     "best": 31.3,
+     "listings": 82
+    },
+    {
+     "date": "2026-12-01",
+     "best": 31.3,
+     "listings": 88
+    },
+    {
+     "date": "2026-12-02",
+     "best": 31.3,
+     "listings": 81
+    },
+    {
+     "date": "2026-12-03",
+     "best": 31.3,
+     "listings": 81
+    },
+    {
+     "date": "2026-12-04",
+     "best": 31.3,
+     "listings": 87
+    },
+    {
+     "date": "2026-12-05",
+     "best": 31.3,
+     "listings": 93
+    },
+    {
+     "date": "2026-12-06",
+     "best": 31.3,
+     "listings": 88
+    },
+    {
+     "date": "2026-12-07",
+     "best": 31.3,
+     "listings": 83
+    },
+    {
+     "date": "2026-12-08",
+     "best": 31.3,
+     "listings": 79
+    },
+    {
+     "date": "2026-12-09",
+     "best": 31.3,
+     "listings": 80
+    },
+    {
+     "date": "2026-12-10",
+     "best": 31.3,
+     "listings": 80
+    },
+    {
+     "date": "2026-12-11",
+     "best": 31.3,
+     "listings": 77
+    },
+    {
+     "date": "2026-12-12",
+     "best": 31.3,
+     "listings": 81
+    }
+   ]
+  },
+  {
+   "id": "moony_pants_l",
+   "label": "ムーニー パンツ L",
+   "listings": 83,
+   "best": {
+    "per_unit": 37.0,
+    "price": 6512,
+    "count": 176,
+    "seller": "LOHACO by アスクル",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Flohaco.yahoo.co.jp%2Fstore%2Fh-lohaco%2Fitem%2Fp236260%2F",
+    "name": "（セール）ムーニーマン マシュマロ肌ごこちモレ安心 おむつ パンツ L（9kg〜14kg） 1ケース（44枚入×4） 女の子用 ユニ・チャーム"
+   },
+   "p10": 41.0,
+   "median": 49.1,
+   "usual_best": 31.4,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 31.4,
+     "listings": 80
+    },
+    {
+     "date": "2026-12-12",
+     "best": 37.0,
+     "listings": 83
+    }
+   ]
+  },
+  {
+   "id": "moony_pants_big",
+   "label": "ムーニー パンツ ビッグ",
+   "listings": 102,
+   "best": {
+    "per_unit": 42.8,
+    "price": 6512,
+    "count": 152,
+    "seller": "LOHACO by アスクル",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Flohaco.yahoo.co.jp%2Fstore%2Fh-lohaco%2Fitem%2Fp236262%2F",
+    "name": "（セール）ムーニーマン マシュマロ肌ごこち モレ安心 おむつ パンツ ビッグ（12〜22kg） 1ケース（38枚入×4パック） 男の子用"
+   },
+   "p10": 48.2,
+   "median": 59.3,
+   "usual_best": 42.8,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 42.8,
+     "listings": 101
+    },
+    {
+     "date": "2026-12-12",
+     "best": 42.8,
+     "listings": 102
+    }
+   ]
+  },
+  {
+   "id": "goon_tape_nb",
+   "label": "グーン テープ 新生児",
+   "listings": 131,
+   "best": {
+    "per_unit": 13.0,
+    "price": 1066,
+    "count": 82,
+    "seller": "アットツリーヤフー店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fat-tree%2F101-r001-4902011115567.html",
+    "name": "大王製紙 エリエール グーンプラス 敏感肌にやわらかタッチ テープ 新生児用 大容量 82枚入り  男女共用 こども用紙おむつ"
+   },
+   "p10": 24.7,
+   "median": 32.2,
+   "usual_best": 13.0,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 13.0,
+     "listings": 131
+    },
+    {
+     "date": "2026-12-12",
+     "best": 13.0,
+     "listings": 131
+    }
+   ]
+  },
+  {
+   "id": "goon_tape_s",
+   "label": "グーン テープ S",
+   "listings": 58,
+   "best": {
+    "per_unit": 27.3,
+    "price": 8091,
+    "count": 296,
+    "seller": "ぱーそなるたのめーる",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftanomail%2F9679478.html",
+    "name": "大王製紙　グーン　ゆるうんちモレ０へ　テープ　大容量　Ｓサイズ（４−８ｋｇ）　１セット（２９６枚：７４枚×４パック）（お取寄せ品）"
+   },
+   "p10": 28.7,
+   "median": 35.9,
+   "usual_best": 27.3,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 27.3,
+     "listings": 58
+    },
+    {
+     "date": "2026-12-12",
+     "best": 27.3,
+     "listings": 58
+    }
+   ]
+  },
+  {
+   "id": "goon_tape_m",
+   "label": "グーン テープ M",
+   "listings": 55,
+   "best": {
+    "per_unit": 31.6,
+    "price": 8091,
+    "count": 256,
+    "seller": "ぱーそなるたのめーる",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftanomail%2F9679485.html",
+    "name": "大王製紙　グーン　ゆるうんちモレ０へ　テープ　大容量　Ｍサイズ（６−１１ｋｇ）　１セット（２５６枚：６４枚×４パック）　（お取寄せ品）"
+   },
+   "p10": 34.0,
+   "median": 43.1,
+   "usual_best": 31.6,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 31.6,
+     "listings": 55
+    },
+    {
+     "date": "2026-12-12",
+     "best": 31.6,
+     "listings": 55
+    }
+   ]
+  },
+  {
+   "id": "goon_pants_m",
+   "label": "グーン パンツ M",
+   "listings": 91,
+   "best": {
+    "per_unit": 24.6,
+    "price": 4860,
+    "count": 198,
+    "seller": "ぱーそなるたのめーる",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftanomail%2F9620104.html",
+    "name": "大王製紙　グーン　ぐんぐん吸収パンツ　Ｍサイズ（６−１２ｋｇ）　１セット（１９８枚：６６枚×３パック）（お取寄せ品)"
+   },
+   "p10": 26.7,
+   "median": 33.4,
+   "usual_best": 24.6,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 24.6,
+     "listings": 84
+    },
+    {
+     "date": "2026-11-30",
+     "best": 24.6,
+     "listings": 83
+    },
+    {
+     "date": "2026-12-01",
+     "best": 24.6,
+     "listings": 80
+    },
+    {
+     "date": "2026-12-02",
+     "best": 24.6,
+     "listings": 85
+    },
+    {
+     "date": "2026-12-03",
+     "best": 24.6,
+     "listings": 85
+    },
+    {
+     "date": "2026-12-04",
+     "best": 24.6,
+     "listings": 86
+    },
+    {
+     "date": "2026-12-05",
+     "best": 24.6,
+     "listings": 88
+    },
+    {
+     "date": "2026-12-06",
+     "best": 24.6,
+     "listings": 89
+    },
+    {
+     "date": "2026-12-07",
+     "best": 24.6,
+     "listings": 90
+    },
+    {
+     "date": "2026-12-08",
+     "best": 24.6,
+     "listings": 86
+    },
+    {
+     "date": "2026-12-09",
+     "best": 24.6,
+     "listings": 89
+    },
+    {
+     "date": "2026-12-10",
+     "best": 24.6,
+     "listings": 88
+    },
+    {
+     "date": "2026-12-11",
+     "best": 24.6,
+     "listings": 90
+    },
+    {
+     "date": "2026-12-12",
+     "best": 24.6,
+     "listings": 91
+    }
+   ]
+  },
+  {
+   "id": "goon_pants_l",
+   "label": "グーン パンツ L",
+   "listings": 120,
+   "best": {
+    "per_unit": 27.0,
+    "price": 1188,
+    "count": 44,
+    "seller": "街の雑貨屋さん Yahoo!店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmatinozakka%2F4902011114621.html",
+    "name": "グーン おむつ パンツ L　9-14kg（44枚入）ぐんぐん吸収パンツ プリンセス 男女共用/ 大王製紙（エリエール）"
+   },
+   "p10": 31.0,
+   "median": 37.0,
+   "usual_best": 27.0,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 27.0,
+     "listings": 122
+    },
+    {
+     "date": "2026-12-12",
+     "best": 27.0,
+     "listings": 120
+    }
+   ]
+  },
+  {
+   "id": "goon_pants_big",
+   "label": "グーン パンツ ビッグ",
+   "listings": 138,
+   "best": {
+    "per_unit": 31.2,
+    "price": 1996,
+    "count": 64,
+    "seller": "街の雑貨屋さん Yahoo!店",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmatinozakka%2F4902011116571.html",
+    "name": "グーン おむつ パンツ BIG　12-22kg（64枚入）ぐんぐん吸収パンツ 男女共用/ 大王製紙（エリエール）"
+   },
+   "p10": 36.1,
+   "median": 46.4,
+   "usual_best": 31.2,
+   "history_days": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "best": 31.2,
+     "listings": 139
+    },
+    {
+     "date": "2026-12-12",
+     "best": 31.2,
+     "listings": 138
+    }
+   ]
+  },
+  {
+   "id": "moony_tape_l",
+   "label": "ムーニー テープ L",
+   "listings": 51,
+   "best": {
+    "per_unit": 35.3,
+    "price": 6780,
+    "count": 192,
+    "seller": "子供服専門ビファイブ BeFive",
+    "source": "yahoo",
+    "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791006&pid=892768317&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbefive%2F4903111147571.html",
+    "name": "訳あり ムーニー マシュマロ肌ごこち モレ安心 Lサイズ 9kg-14kg 192枚入（48枚×4袋）テープタイプ 紙 オムツ おむつ お得 格安【北海道/沖縄/離島発送不可】"
+   },
+   "p10": 41.6,
+   "median": 52.5,
+   "usual_best": 35.3,
+   "history_days": 13,
+   "history": [
+    {
+     "date": "2026-11-29",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-11-30",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-01",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-02",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-03",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-04",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-05",
+     "best": 35.3,
+     "listings": 49
+    },
+    {
+     "date": "2026-12-06",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-07",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-08",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-09",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-10",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-11",
+     "best": 35.3,
+     "listings": 50
+    },
+    {
+     "date": "2026-12-12",
+     "best": 35.3,
+     "listings": 51
+    }
+   ]
+  }
+ ],
+ "notifications": [
+  {
+   "date": "2026-12-10",
+   "mode": "send",
+   "recipients": 1,
+   "created_at": "2026-12-10 18:25:40",
+   "items": [
+    "パンパース パンツ L"
+   ]
+  }
+ ],
+ "line": {
+  "limit": 200,
+  "used": 1,
+  "followers_date": "20261211",
+  "followers_status": "ready",
+  "followers": 1,
+  "targeted_reaches": 1,
+  "blocks": 0
+ }
+}
