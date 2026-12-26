@@ -103,6 +103,29 @@ details summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
     </div>
   </section>
 
+  <section aria-labelledby="h-mkt">
+    <h2 id="h-mkt">集客</h2>
+    <div class="tiles">
+      <div class="card tile"><span class="label">実際に見た人（直近）</span><span class="value" id="m-users">–</span><span class="sub" id="m-users-sub"></span></div>
+      <div class="card tile"><span class="label">LINE 登録ボタン（直近）</span><span class="value" id="m-signup">–</span><span class="sub" id="m-signup-sub"></span></div>
+      <div class="card tile"><span class="label">検索（Search Console）</span><span class="value" id="m-search">–</span><span class="sub" id="m-search-sub"></span></div>
+      <div class="card tile"><span class="label">発信した数</span><span class="value" id="m-posts">–</span><span class="sub" id="m-posts-sub"></span></div>
+    </div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>期間（GA4）</th><th class="n">訪問</th><th class="n">実際に<br>見た人</th><th class="n">登録<br>ボタン</th><th class="n">検索<br>クリック/表示</th><th>どこから来たか</th><th>メモ</th></tr></thead>
+        <tbody id="m-periods"><tr><td colspan="7" class="muted">読み込み中…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>媒体</th><th>状況</th><th class="n">投稿</th><th>最後の投稿</th><th>次にやること</th></tr></thead>
+        <tbody id="m-channels"></tbody>
+      </table>
+    </div>
+    <p class="note" id="m-note">GA4 と Search Console の数字は手で記録しています（marketing/stats.json）。</p>
+  </section>
+
   <section aria-labelledby="h-runs">
     <h2 id="h-runs">取得の実行（GitHub Actions）</h2>
     <div class="card scroll">
@@ -358,6 +381,60 @@ async function loadRuns() {
   }
 }
 
+// ---------- 集客（marketing/stats.json。GA4 などの数字を手で記録したもの） ----------
+const MKT_URL = "marketing/stats.json";
+const md = (iso) => (iso ? `${iso.slice(5, 7) * 1}/${iso.slice(8) * 1}` : "–");
+
+function renderMarketing(m) {
+  const last = m.measurements[m.measurements.length - 1];
+  if (last) {
+    $("m-users").replaceChildren(fmt(last.real_users, 0), el("small", {}, " 人"));
+    $("m-users-sub").textContent = `${last.period}・訪問 ${fmt(last.users, 0)} 人`;
+    $("m-signup").replaceChildren(fmt(last.sign_up, 0), el("small", {}, " 回"));
+    const total = m.measurements.reduce((a, r) => a + (r.sign_up || 0), 0);
+    $("m-signup-sub").textContent = `${last.period}・これまでの合計 ${total} 回`;
+  }
+  const withSearch = [...m.measurements].reverse().find((r) => r.search_impressions != null);
+  if (withSearch) {
+    $("m-search").replaceChildren(fmt(withSearch.search_clicks, 0), el("small", {}, ` クリック / ${fmt(withSearch.search_impressions, 0)} 表示`));
+  }
+  if (m.search) {
+    $("m-search-sub").textContent = `${md(m.search.checked)} 確認・登録済み ${m.search.indexed} ページ、未登録 ${m.search.not_indexed}・サイトマップ: ${m.search.sitemap}`;
+  }
+  const active = m.channels.filter((c) => c.posts > 0);
+  $("m-posts").replaceChildren(String(active.reduce((a, c) => a + c.posts, 0)), el("small", {}, " 本"));
+  const latest = active.map((c) => c.last_post).sort().pop();
+  $("m-posts-sub").textContent = `${active.length} 媒体・最後の投稿 ${md(latest)}`;
+
+  setRows($("m-periods"), [...m.measurements].reverse().map((r) => {
+    const real = td("", "n");
+    real.append(el("strong", {}, fmt(r.real_users, 0)));
+    const sign = el("td", { class: "n" }, r.sign_up ? badge(`${r.sign_up}回`, "ok") : el("span", { class: "muted" }, "0"));
+    const search = r.search_impressions == null ? "未確認" : `${r.search_clicks} / ${r.search_impressions}`;
+    const memo = [r.real_note, r.sign_up_note && `登録: ${r.sign_up_note}`, r.search_note].filter(Boolean).join("。");
+    return el("tr", {}, td(r.period), td(fmt(r.users, 0), "n"), real, sign, td(search, "n"), td(r.sources), td(memo, "muted"));
+  }), 7, "まだ記録がありません");
+
+  const STATE = { active: ["進行中", "ok"], ready: ["準備済み", "wait"], todo: ["これから", "wait"] };
+  setRows($("m-channels"), m.channels.map((c) => {
+    const [label, cls] = STATE[c.state] || [c.state, "wait"];
+    const name = el("td", {}, c.url ? el("a", { href: c.url, target: "_blank", rel: "noopener" }, c.name) : c.name);
+    if (c.handle) name.append(el("div", { class: "muted" }, c.handle));
+    return el("tr", {}, name, el("td", {}, badge(label, cls)), td(String(c.posts), "n"), td(md(c.last_post)), td(c.next));
+  }), 5, "媒体の記録がありません");
+  $("m-note").textContent = `GA4 と Search Console の数字は手で記録しています（marketing/stats.json、${md(m.updated)} 更新）。LINE の友だちの数は上の「いまの状況」にあります。`;
+}
+
+async function loadMarketing() {
+  try {
+    const res = await fetch(`${MKT_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`${res.status}`);
+    renderMarketing(await res.json());
+  } catch (e) {
+    setRows($("m-periods"), [], 7, `集客の記録を読み込めませんでした（${e.message}）`);
+  }
+}
+
 async function loadStatus() {
   const res = await fetch(`${STATUS_URL}?t=${Date.now()}`, { cache: "no-store" });
   if (res.status === 404) throw new Error("状況ファイルがまだありません。次の取得の実行で作られます。");
@@ -369,6 +446,7 @@ async function load() {
   $("error").hidden = true;
   $("updated").textContent = "読み込み中…";
   loadRuns();
+  loadMarketing();
   try {
     status = await loadStatus();
     renderTiles(status); renderItems(status); renderNotes(status);

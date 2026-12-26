@@ -1,0 +1,67 @@
+{
+  "_note": "管理画面（admin.html）の「集客」に出す数字。channels.md の「計測の結果」を記録するときに、ここも一緒に更新する。公開されるので、秘密の情報は書かない。",
+  "updated": "2026-12-27",
+  "measurements": [
+    {
+      "period": "11/1〜11/28",
+      "users": 15,
+      "real_users": 5,
+      "real_note": "ほかの10人は海外からの数秒の訪問で、ボットとみられる",
+      "sources": "直接 12、X 3、LINEリッチメニュー 1",
+      "sign_up": 0,
+      "sign_up_note": "",
+      "search_clicks": 0,
+      "search_impressions": 0
+    },
+    {
+      "period": "12/3",
+      "users": 4,
+      "real_users": 4,
+      "real_note": "ページ表示9回（トップ6、prices 2、privacy 1）",
+      "sources": "LINEリッチメニュー 2、vcjp.cybozu.com 2、X 1、不明 1",
+      "sign_up": 1,
+      "sign_up_note": "流入元はサイボウズ。関係者の可能性あり",
+      "search_clicks": null,
+      "search_impressions": null
+    },
+    {
+      "period": "12/4〜12/6",
+      "users": 1,
+      "real_users": 1,
+      "real_note": "calc.html を1回表示し、計算機を1回使った",
+      "sources": "Organic Social 1（Xの④からの可能性が高い）",
+      "sign_up": 0,
+      "sign_up_note": "",
+      "search_clicks": 0,
+      "search_impressions": 1,
+      "search_note": "11/27〜12/4 の Search Console。平均順位37"
+    },
+    {
+      "period": "12/7〜12/27",
+      "users": 3,
+      "real_users": 1,
+      "real_note": "日本から1人（28秒）。ほかの2人はアメリカからの短い訪問で、ボットの可能性。12/12以降は0人",
+      "sources": "Organic Social 2、直接 1",
+      "sign_up": 0,
+      "sign_up_note": "",
+      "search_clicks": null,
+      "search_impressions": null
+    }
+  ],
+  "search": {
+    "checked": "2026-12-06",
+    "indexed": 1,
+    "not_indexed": 1,
+    "sitemap": "取得できませんでした（最終読み込み 12/3）"
+  },
+  "channels": [
+    { "name": "X", "handle": "@1mai_ikura", "url": "https://x.com/1mai_ikura", "state": "active", "posts": 7, "last_post": "2026-12-04", "next": "返信が付いたら先行登録のリンクを返す" },
+    { "name": "Instagram", "handle": "@1mai_ikura", "url": "https://www.instagram.com/1mai_ikura/", "state": "active", "posts": 3, "last_post": "2026-12-03", "next": "プロフィールのリンクをスマホのアプリで設定する" },
+    { "name": "Threads", "handle": "@1mai_ikura", "url": "https://www.threads.com/@1mai_ikura", "state": "active", "posts": 1, "last_post": "2026-12-07", "next": "②問いかけ→③計算機→④共感型を1日1つ" },
+    { "name": "note", "handle": "1mai_ikura", "url": "https://note.com/1mai_ikura", "state": "active", "posts": 2, "last_post": "2026-12-03", "next": "検索で見つけてもらえる記事を足す" },
+    { "name": "LINEの投稿", "handle": "@667eogtp", "url": "https://line.me/R/ti/p/@667eogtp", "state": "active", "posts": 2, "last_post": "2026-12-03", "next": "X・Instagramの投稿を使い回す" },
+    { "name": "LPの記事（SEO）", "handle": "prices・calc", "url": "https://add-value-sys.github.io/1mai-ikura-lp/prices.html", "state": "active", "posts": 2, "last_post": "2026-12-04", "next": "サイトマップが「成功」になるか確認する" },
+    { "name": "LINEオープンチャット", "handle": "", "url": "", "state": "ready", "posts": 0, "last_post": null, "next": "管理人に相談してから投稿する" },
+    { "name": "育児Q&A（ママリなど）", "handle": "", "url": "", "state": "todo", "posts": 0, "last_post": null, "next": "規約を確認する" }
+  ]
+}
