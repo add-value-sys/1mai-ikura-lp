@@ -8,16 +8,16 @@
 <link rel="canonical" href="https://add-value-sys.github.io/1mai-ikura-lp/privacy.html">
 
 <!-- Google Analytics GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
-// 運営者のアクセスを集計から外す：一度 ?internal=1 を付けて開いたブラウザからは何も送らない（?internal=0 で解除）。
+// 運営者のアクセスを集計から外す：一度 ?internal=1 を付けて開いたブラウザではGoogleのタグを読み込まず、何も送らない（?internal=0 で解除）。
 (function(){var internal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 try{var q=new URLSearchParams(location.search).get('internal');
 if(q==='1')localStorage.setItem('ga_internal','1');if(q==='0')localStorage.removeItem('ga_internal');
 internal=internal||localStorage.getItem('ga_internal')==='1';}catch(e){}
-if(internal)window['ga-disable-G-Z8D9JV0B5B']=true;
-gtag('config','G-Z8D9JV0B5B');})();
+if(internal)return;
+gtag('config','G-Z8D9JV0B5B');
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z8D9JV0B5B';document.head.appendChild(s);})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
