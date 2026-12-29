@@ -214,7 +214,7 @@ https://add-value-sys.github.io/1mai-ikura-lp/calc.html?utm_source=x&utm_medium=
 
 ---
 
-## 実例：初めての「安い日」のお知らせ（2026/12/10 の値段・X・Instagram・Threadsは12/30に投稿、LINEは未投稿）
+## 実例：初めての「安い日」のお知らせ（2026/12/10 の値段・X・Instagram・Threads・LINEの4か所とも12/30に投稿）
 
 12/10 に本番で初めてお知らせが出た（パンパース パンツ L）。「本当に届く」ことを見せる投稿。数字は status.json の 12/10 版：安い店 31.4円/枚、いつもの安い店 37.6円/枚（前の日までの毎日の最安値の中央値）、約16%安い、44枚パック1つで約270円の差。画像は [instagram/](instagram/) の `post4_1〜3.png`（`make_post4.py`）。
 
@@ -256,7 +256,7 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&ut
 #おむつ #節約育児 #パンパース #育児 #子育て #赤ちゃんのいる生活 #ベビー用品
 ```
 
-### LINE公式の「投稿」（ホームタブ・画像は post4_1 と post4_2）
+### LINE公式の「投稿」（2026/12/30 08:17 公開・ホームタブ・画像は post4_1 と post4_2）
 ```
 12/10、パンパース パンツ L がいつもより約16%安くなり、LINEでお知らせを送りました。
 （安い店 1枚 31.4円／いつもは 37.6円。Yahoo!ショッピング調べ・送料無料・ポイント差引後）
