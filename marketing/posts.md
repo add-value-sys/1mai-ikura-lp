@@ -214,13 +214,13 @@ https://add-value-sys.github.io/1mai-ikura-lp/calc.html?utm_source=x&utm_medium=
 
 ---
 
-## 実例：初めての「安い日」のお知らせ（2026/12/10 の値段・未投稿）
+## 実例：初めての「安い日」のお知らせ（2026/12/10 の値段・X・Instagram・Threadsは12/30に投稿、LINEは未投稿）
 
 12/10 に本番で初めてお知らせが出た（パンパース パンツ L）。「本当に届く」ことを見せる投稿。数字は status.json の 12/10 版：安い店 31.4円/枚、いつもの安い店 37.6円/枚（前の日までの毎日の最安値の中央値）、約16%安い、44枚パック1つで約270円の差。画像は [instagram/](instagram/) の `post4_1〜3.png`（`make_post4.py`）。
 
 > 注意：お知らせを受け取ったのは運営者1人だけ。「多くの人に届いた」「みなさんがお得に買えた」とは書かない。12/10 の値段で、今も安いとは書かない。
 
-### X（277/280・画像は post4_1 と post4_2）
+### X（2026/12/30 投稿 https://x.com/1mai_ikura/status/2138049584681419246 ・277/280・画像は post4_1 と post4_2）
 ```
 おむつが安くなった日に、LINEで通知が届きました📩
 
@@ -237,7 +237,7 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&ut
 #おむつ #節約育児
 ```
 
-### Instagram（カルーセル3枚：post4_1〜3）
+### Instagram（2026/12/30 投稿 https://www.instagram.com/1mai_ikura/p/DhjOrRpn-zr/ ・カルーセル3枚：post4_1〜3）
 ```
 おむつが安くなった日に、LINEで通知が届きました📩
 
@@ -249,7 +249,7 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&ut
 いつもより1割以上安い日だけLINEでお知らせする無料サービスです。
 毎日チェックしなくても、安い日を逃しません。
 
-登録はプロフィールのリンクか、3枚目のQRコードから。
+登録は3枚目のQRコードから。
 
 ※ 2026/12/10 Yahoo!ショッピング調べ。送料無料の出品のみ、ポイントを差し引いた値段。値段は日によって変わります。
 
@@ -265,5 +265,5 @@ https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=x&utm_medium=social&ut
 https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=line&utm_medium=post&utm_campaign=prelaunch&utm_content=post5
 ```
 
-### Threads（開設したら・Xの文をそのまま、リンクだけ差し替え）
+### Threads（2026/12/30 投稿 https://www.threads.com/@1mai_ikura/post/DhjOzawk7nD ・Xの文からハッシュタグを外してトピック「おむつ」、リンクを差し替え）
 リンク：https://add-value-sys.github.io/1mai-ikura-lp/?utm_source=threads&utm_medium=social&utm_campaign=prelaunch&utm_content=post5
