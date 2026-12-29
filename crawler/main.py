@@ -19,7 +19,7 @@ import notify
 import rakuten_client
 import yahoo_client
 from items import ITEMS
-from parser import matches_item
+from parser import extract_count, matches_item
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
@@ -41,6 +41,9 @@ def judge(best_per_unit: float, usual: float | None, days: int) -> float | None:
 
 def run():
     db.init()
+    fixed = db.recount(extract_count, {i["id"]: (i["count_min"], i["count_max"]) for i in ITEMS})
+    if fixed:
+        log.info("過去の記録のうち %d 件の枚数を、今の数え方で直しました", fixed)
     today = date.today().isoformat()
     if db.has_prices(today) and os.environ.get("FORCE_CRAWL", "").lower() != "true":
         log.info("%s の値段は取得済みのため、何もしません（取り直すときは FORCE_CRAWL=true）", today)

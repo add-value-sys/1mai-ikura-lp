@@ -8,6 +8,12 @@ on:
     - cron: '37 22 * * *'   # 07:37 JST
     - cron: '7 0 * * *'     # 09:07 JST
   workflow_dispatch:          # 手動実行ボタン（その日の分があっても取り直す）
+    inputs:
+      notify_mode:
+        description: LINE のお知らせ（dry＝送らずにログだけ）
+        type: choice
+        options: [send, dry]
+        default: send
 
 # 2つの実行が重なると、同じDBを別々に更新して片方の結果が消えるので、順番に動かす
 concurrency:
@@ -21,7 +27,7 @@ jobs:
       contents: write          # 管理画面用の status ブランチに書き込むため
     env:
       TZ: Asia/Tokyo           # 「今日」を日本時間で数える
-      NOTIFY_MODE: send        # LINE のお知らせ。send=本番で送る。dry=送らずにログだけ（12/4 に send へ切り替え）
+      NOTIFY_MODE: ${{ inputs.notify_mode || 'send' }}   # LINE のお知らせ。send=本番で送る。dry=送らずにログだけ（12/4 に send へ切り替え）
       PYTHONUTF8: '1'
     defaults:
       run:

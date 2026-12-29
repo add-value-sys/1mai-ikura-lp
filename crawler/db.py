@@ -61,6 +61,26 @@ def save_prices(today: str, item_id: str, rows: list[dict]):
         )
 
 
+def recount(count_of, ranges: dict[str, tuple[int, int]]) -> int:
+    """保存済みの商品名から枚数を数え直し、違っていれば枚数と1枚あたりの値段を直す。直した件数を返す。
+    枚数の数え方（parser.py）を直したときに、過去の「いつもの最安値」にも反映するため。
+    count_of(商品名) → 枚数。ranges は品目ごとの枚数の範囲で、数え直して範囲の外になった行は消す。
+    """
+    changed = 0
+    with conn() as c:
+        for r in c.execute("SELECT id, item_id, name, price, count FROM prices").fetchall():
+            n = count_of(r["name"])
+            if not n or n == r["count"]:
+                continue
+            lo, hi = ranges.get(r["item_id"], (0, float("inf")))
+            if lo <= n <= hi:
+                c.execute("UPDATE prices SET count=?, per_unit=? WHERE id=?", (n, round(r["price"] / n, 2), r["id"]))
+            else:
+                c.execute("DELETE FROM prices WHERE id=?", (r["id"],))
+            changed += 1
+    return changed
+
+
 def record_notification(today: str, mode: str, item_ids: list[str], recipients: int | None):
     with conn() as c:
         c.execute("INSERT INTO notifications (date, mode, item_ids, recipients) VALUES (?, ?, ?, ?)",

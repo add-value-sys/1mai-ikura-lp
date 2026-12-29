@@ -11,6 +11,7 @@ EXCLUDE_WORDS = [
     "水あそび", "水遊び", "スイミング",   # 水あそび用パンツ
     "おやすみ", "夜用",                   # 夜用（別の商品）
     "クーポン", "宿泊券",
+    "売り切れました",                     # 商品名に書かれた在庫切れ（「売り切れ次第終了」は残す）
 ]
 
 _UNIT = r"(?:パック|個|袋|セット|P|ケース|箱|点)"
@@ -80,6 +81,7 @@ def extract_count(name: str) -> int | None:
       "144枚(48枚×3)"              → 144
       "176枚"                      → 176
       "単品20個セット … 66枚*2ケース" → 2640（外側のまとめ売りも掛ける）
+      "144枚 72枚 2P"               → 144（合計と内訳の両方が書かれている）
     """
     n = _normalize(name)
 
@@ -107,14 +109,20 @@ def extract_count(name: str) -> int | None:
     if m:
         total = int(m.group(1))
         rest = n[:m.start()] + " " + n[m.end():]
+        others = {int(c) for c in re.findall(r"(\d+)\s*枚", rest)}
+
+        def times(k: int) -> int:
+            # 別の枚数 × k がちょうど total なら、total はもう合計の枚数なので掛けない（"144枚 72枚 2P"）
+            return total if k and total % k == 0 and total // k in others - {total} else total * k
+
         outer = re.search(r"(\d+)\s*(?:個|パック|袋)\s*セット", rest)
         if outer:
-            return total * int(outer.group(1))
+            return times(int(outer.group(1)))
         # 枚数より後ろに離れて書かれた掛け算: "76枚(×3セット)" "36枚(12-22kg)×4" "M66枚 3個" "46枚」 3個の詰合せ"
         after = n[m.end():]
         mult = re.search(r"x\s*(\d+)|(\d+)\s*(?:個|パック|袋|P)(?!\w*kg)", after)
         if mult:
-            total *= int(mult.group(1) or mult.group(2))
+            return times(int(mult.group(1) or mult.group(2)))
         return total
 
     return None
