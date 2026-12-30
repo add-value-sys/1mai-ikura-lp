@@ -122,7 +122,7 @@ X の投稿②と同じ内容です。2026/12/2 に @1mai_ikura で公開しま�
 
 ## 4回目の投稿（12/10 の初めてのお知らせ・3枚のカルーセル）
 
-2026/12/30 に @1mai_ikura で公開しました：https://www.instagram.com/1mai_ikura/p/DhjOrRpn-zr/ 。プロフィールのリンクが未設定なので、本文は「3枚目のQRコードから」だけにしました（3枚目の画像には「プロフィールのリンクからも」とあるため、リンクの設定が必要）。画像は `python marketing/instagram/make_post4.py` で作ります（数字は status.json の 12/10 版）。文面は posts.md の「実例：初めての「安い日」のお知らせ」。X・LINE の投稿にも 1・2枚目を使います。
+2026/12/30 に @1mai_ikura で公開しました：https://www.instagram.com/1mai_ikura/p/DhjOrRpn-zr/ 。投稿したときはプロフィールのリンクが未設定だったので、本文は「3枚目のQRコードから」だけです。リンクは同じ日に設定しました。画像は `python marketing/instagram/make_post4.py` で作ります（数字は status.json の 12/10 版）。文面は posts.md の「実例：初めての「安い日」のお知らせ」。X・LINE の投稿にも 1・2枚目を使います。
 
 | ファイル | 内容 |
 |---|---|
